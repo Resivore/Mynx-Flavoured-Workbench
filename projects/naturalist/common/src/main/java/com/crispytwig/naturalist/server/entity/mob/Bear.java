@@ -164,8 +164,8 @@ public class Bear extends TamableAnimal implements NeutralMob, SleepingAnimal, D
 
     @Override
     public boolean canSleep() {
-        long dayTime = this.level().getOverworldClockTime();
-        return this.wakeTicks <= 0 && (dayTime < 12000 || dayTime > 18000) && dayTime < 23000 && dayTime > 6000 && !this.isAngry() && !this.level().isWaterAt(this.blockPosition());
+        double dayTime = com.crispytwig.naturalist.time.CelestialTime.phase(this.level()).nominalTicks();
+        return this.wakeTicks <= 0 && com.crispytwig.naturalist.time.SleepWindows.bear(dayTime) && !this.isAngry() && !this.level().isWaterAt(this.blockPosition());
     }
 
     @Override

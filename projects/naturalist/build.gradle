@@ -3,7 +3,7 @@ import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
 
 plugins {
-    id 'net.fabricmc.fabric-loom' version '1.17-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.17.19'
 }
 
 apply from: 'gradle/migrate-private-resources.gradle'
@@ -412,6 +412,7 @@ tasks.register('startupTest', Test) {
     inputs.dir stagedOriginalResources
     systemProperty 'naturalist.stagedResources', stagedOriginalResources.get().asFile.absolutePath
     systemProperty 'naturalist.originalJar', originalJar.get().absolutePath
+    systemProperty 'naturalist.acceptedArtifact', providers.gradleProperty('naturalistAcceptedArtifact').getOrElse('../naturalist/artifacts/naturalist-2.0.3+26.2-port-canary8.jar')
     systemProperty 'naturalist.classes', sourceSets.main.output.classesDirs.singleFile.absolutePath
     systemProperty 'naturalist.assetIndex', providers.gradleProperty('naturalistMinecraftAssetIndex')
             .orElse(new File(gradle.gradleUserHomeDir, 'caches/fabric-loom/assets/indexes/26.2-32.json').absolutePath).get()
@@ -481,3 +482,10 @@ tasks.withType(Jar).configureEach {
         ])
     }
 }
+
+// Celestial arithmetic tests run production window logic without a game launch.
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.12.2'
+}
+test { useJUnitPlatform() }

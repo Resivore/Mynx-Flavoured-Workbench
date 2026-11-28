@@ -131,8 +131,8 @@ public class Capybara extends TamableAnimal implements DyeableAnimal, FollowingP
 
     @Override
     public boolean canSleep() {
-        long dayTime = this.level().getOverworldClockTime() % 24000;
-        return dayTime > 6000 && dayTime < 13000 && this.onGround() && !this.isInWater()
+        double dayTime = com.crispytwig.naturalist.time.CelestialTime.phase(this.level()).nominalTicks();
+        return com.crispytwig.naturalist.time.SleepWindows.midday(dayTime) && this.onGround() && !this.isInWater()
                 && !this.isOrderedToSit() && !this.isInLove() && this.getLastHurtByMob() == null;
     }
 

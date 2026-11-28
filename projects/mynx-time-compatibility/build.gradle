@@ -1,0 +1,63 @@
+plugins { id 'net.fabricmc.fabric-loom' version '1.17.19' }
+version = project.mod_version
+group = 'dev.resivore'
+base { archivesName = 'mynx-time-compatibility' }
+repositories { mavenCentral() }
+dependencies {
+    minecraft 'com.mojang:minecraft:26.2'
+    implementation 'net.fabricmc:fabric-loader:0.19.3'
+    implementation 'net.fabricmc.fabric-api:fabric-api:0.157.0+26.2'
+    compileOnly files('test-builds/private/reference/betterdays.jar', 'test-builds/private/reference/whitenoise.jar', 'test-builds/private/reference/xaerominimap.jar', 'test-builds/private/reference/xaerolib.jar')
+    testImplementation files('test-builds/private/reference/betterdays.jar', 'test-builds/private/reference/whitenoise.jar', 'test-builds/private/reference/xaerominimap.jar', 'test-builds/private/reference/xaerolib.jar')
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.12.2'
+    testImplementation 'org.mockito:mockito-core:5.20.0'
+    testImplementation 'org.objenesis:objenesis:3.3'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.12.2'
+}
+processResources { inputs.property 'version', project.version; filesMatching('fabric.mod.json') { expand version: project.version } }
+tasks.withType(JavaCompile).configureEach { options.release = 25 }
+test { useJUnitPlatform(); systemProperty 'projectRoot', projectDir.absolutePath }
+java { toolchain.languageVersion = JavaLanguageVersion.of(25) }
+
+['serverPresent':[false,true,false], 'serverAbsent':[false,false,false], 'clientPresent':[true,true,true], 'clientXaeroOnly':[true,false,true]].each { label, flags ->
+    tasks.register(label, JavaExec) {
+        dependsOn testClasses, jar
+        mainClass = 'dev.resivore.mynxtime.ProviderApplicationHarness'
+        def mcJar = new File(gradle.gradleUserHomeDir, 'caches/fabric-loom/26.2/' + (flags[0] ? 'minecraft-merged.jar' : 'minecraft-extracted_server.jar'))
+        classpath = files({ sourceSets.test.output.files + configurations.testRuntimeClasspath.files.findAll { f ->
+            !f.name.startsWith('minecraft-merged-deobf') &&
+            (flags[1] || !(f.name in ['betterdays.jar','whitenoise.jar'])) &&
+            (flags[2] || !(f.name in ['xaerominimap.jar','xaerolib.jar']))
+        } + [mcJar, tasks.jar.archiveFile.get().asFile] })
+        systemProperty 'fabric.development', 'false'
+        systemProperty 'fabric.unitTest', 'true'
+        systemProperty 'mixin.debug.countInjections', 'true'
+        workingDir layout.buildDirectory.dir(label)
+        doFirst {
+            workingDir.mkdirs()
+            def mods = [tasks.jar.archiveFile.get().asFile]
+            if (flags[1]) mods.add(file('test-builds/private/reference/betterdays.jar'))
+            if (flags[2]) mods.add(file('test-builds/private/reference/xaerominimap.jar'))
+            mods.addAll(configurations.testRuntimeClasspath.files.findAll { it.name.startsWith('fabric-api-') })
+            systemProperty 'fabric.addMods', mods.collect { it.absolutePath }.join(File.pathSeparator)
+        }
+        args flags.collect { it.toString() }
+    }
+}
+check.dependsOn serverPresent, serverAbsent, clientPresent, clientXaeroOnly
+
+tasks.register('verifyArtifact') {
+    dependsOn jar
+    doLast {
+        def zip = new java.util.zip.ZipFile(tasks.jar.archiveFile.get().asFile)
+        try {
+            def entries=zip.entries().toList().findAll { !it.directory }.collect { it.name }
+            assert entries.findAll { it.endsWith('.class') }.every { it.startsWith('dev/resivore/mynxtime/') }
+            assert !entries.any { it.startsWith('META-INF/jars/') || it.startsWith('data/') }
+            def meta=new groovy.json.JsonSlurper().parse(zip.getInputStream(zip.getEntry('fabric.mod.json')))
+            assert meta.environment == '*'
+            assert !meta.depends.containsKey('betterdays') && !meta.depends.containsKey('xaerominimap')
+        } finally { zip.close() }
+    }
+}
+check.dependsOn verifyArtifact

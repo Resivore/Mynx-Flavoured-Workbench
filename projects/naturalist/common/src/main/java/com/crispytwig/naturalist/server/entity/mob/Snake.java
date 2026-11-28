@@ -452,12 +452,10 @@ public class Snake extends TamableClimbingAnimal implements SleepingAnimal, Neut
 
     @Override
     public boolean canSleep() {
-        long dayTime = this.level().getOverworldClockTime();
+        double dayTime = com.crispytwig.naturalist.time.CelestialTime.phase(this.level()).nominalTicks();
         if (this.isAngry() || this.level().isWaterAt(this.blockPosition())) {
             return false;
-        } else if (dayTime > 18000 && dayTime < 23000) {
-            return false;
-        } else return dayTime > 12000 && dayTime < 28000;
+        } else return com.crispytwig.naturalist.time.SleepWindows.snake(dayTime);
     }
 
     private boolean canRattle() {

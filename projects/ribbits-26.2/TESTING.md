@@ -1,28 +1,12 @@
-# Testing
+# Testing Ribbits C29 celestial timing
 
-## Matcha 1.12.5, Canary 28
+Use the current artifact filename/hash in WORKBENCH_STATUS.json. Install the complete private reconstruction on both client and server. No save-edit command is required. Static tests do not establish Minecraft runtime results; use an owner-directed disposable world and never manipulate protected/testing profiles.
 
-`ribbits-private-reconstruction-4.1.6+26.2-matcha125-menu-canary28.jar`
+1. Before upgrading a copied world, record saved Chef daily specials, Master specialty, serialized offers/uses, prices, XP, gates, Sorcerer rank and restocks-used count. On first C29 load, require every value unchanged except the rebased daily identity fields. No menu rotation or stock reset should occur merely from migration.
+2. Under Matcha's active 72000-tick day, cross raw 24000 and 48000 and require unchanged menu/daily stock identity. At 72000 require exactly one new menu/day reset. Repeat across several days, with a Chef menu open across rollover; it must defer the new menu until that trade session closes.
+3. Check two-restocks-per-day policy and existing elapsed-game-time cooldown spacing. Exhaust stock before migration and before a celestial boundary. Check ordinary Wandering provider ranges while preserving never-restock offers and exact saved provider snapshots. Do not convert its arrival/lease/expiry timers into celestial time.
+4. Repeat across sleep, reconnect, entity unload/reload and server restart. A persisted identity must prevent a second migration. Advance time while the entity is unloaded; on return, handle one current daily transition without replaying missed restocks. Move time backward and confirm the existing no-duplicate policy.
+5. Test vanilla 24000, Matcha 72000 and a disposable 48000-tick timeline. Reload a different period/clock and require one conservative rebase without stock/menu loss, followed by normal next-cycle behavior.
+6. Preserve all ordinary economy regression checks: fresh/saved merchants at all tiers, exact component-aware trades, Toadstool Heart recipe, three Sorcerer ranks (0/5/30 XP), old Flask Sage migration, five Chef pools, permanent Master specialty, Naturalist fauna companion/provider behavior and Wandering lease lifetime.
 
-SHA-256 `9e462df87c704542fa0f85d97d16857823c59b4192f2b03a4c333f3af3b91236`
-
-Source `1ce48a4c2b288c0a18d71e625531e56b618b7ae7`
-
-### Static checks
-
-Build the project for Minecraft 26.2 with Java 25. The project suite covers 178 Java tests and 55 private-tool tests. After building the eleven coordinated mods, run the following from the repository root with paths to the verified publisher downloads and retained Foundation ZIP.
-
-```text
-python -B tests/verify_matcha_migration.py --official-mod "matcha-flavoured-1.12.5+dp.jar" --client-pack "MF_RP_1_12_3_26_2.zip" --foundation "Foundation v13.zip"
-```
-
-### Runtime checks
-
-Record observations against the exact filename and SHA-256 above in a user-directed disposable world. Verify startup, a repeated reload and a reconnect before reporting runtime results.
-
-1. Open saved merchants and generate fresh merchants at every existing tier. Compare exact inputs, outputs, prices and restock behavior, including foods, Opal, four compass buybacks and Crystal Heart. Check a renamed, generic or wrong-component substitute is rejected wherever strict matching applies.
-2. Craft the Toadstool Heart with both the saved and migrated canonical Crystal Heart and five foliage items. Reject Reinforced Hearts and ordinary potatoes. Verify recipe-book/JEI output, existing saved offers and current offers across reconnect, reload and server restart. Recheck the established private reconstruction boundaries.
-
-The [1.12 testing procedure](https://github.com/Resivore/Mynx-Flavoured-Workbench/blob/c5172fee26245bfb71b768f8dc5a89c1c7c0a1fd/projects/ribbits-26.2/TESTING.md) retains the full previous release checklist and historical evidence. Reuse its unaffected controls alongside the cases above.
-
-Exercise all three Sorcerer ranks at 0, 5 and 30 XP. Load old Flask Sages below and at the Oracle threshold, a saved Oracle and both gate states. Verify the retired potion offer disappears and other offers retain their uses, ordering and restock state. Exercise all five Chef pools, same-day stability, next-day rollover and the saved Master specialty.
+Build/static procedure: Java 25, Gradle 9.6.1, pinned Loom 1.17.19; run the approved private assembler and validator with exact immutable inputs, then `test build` with YUNGS_API_26_2_JAR, RIBBITS_PRIVATE_RESOURCES_DIR and RIBBITS_PRIVATE_MANIFEST. Set MATCHA_26_2_REFERENCE_ZIP to the official 1.12.5 archive to exercise both optional fingerprint tests. Run private `validate-jar` and canonical repository/transition validation. Focused migration tests exercise actual RibbitTradeState read/write, menu labels, restock counters, cooldown timestamps and progression gates. Retain the unaffected detailed regression procedure linked from README.md.

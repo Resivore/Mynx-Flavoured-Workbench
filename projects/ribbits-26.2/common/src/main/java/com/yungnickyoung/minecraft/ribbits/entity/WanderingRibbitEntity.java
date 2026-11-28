@@ -81,6 +81,7 @@ public final class WanderingRibbitEntity extends AbstractVillager implements Geo
     @Nullable
     private BlockPos retainedHome;
     private long restockDay = RibbitTradeState.UNSET_DAY;
+    private String celestialIdentity = "";
     private int restocksUsedToday;
     private long lastRestockGameTime = Long.MIN_VALUE;
 
@@ -329,6 +330,7 @@ public final class WanderingRibbitEntity extends AbstractVillager implements Geo
         output.storeNullable("WanderingTradeSnapshot", WanderingRibbitTradeSnapshot.CODEC, tradeSnapshot);
         output.storeNullable("WanderTarget", BlockPos.CODEC, wanderTarget);
         output.storeNullable("RetainedHome", BlockPos.CODEC, retainedHome);
+        output.putString("WanderingCelestialIdentity", celestialIdentity);
         output.putLong("WanderingRestockDay", restockDay);
         output.putInt("WanderingRestocksUsedToday", restocksUsedToday);
         output.putLong("WanderingLastRestockGameTime", lastRestockGameTime);
@@ -354,6 +356,7 @@ public final class WanderingRibbitEntity extends AbstractVillager implements Geo
         wanderTarget = input.read("WanderTarget", BlockPos.CODEC).orElse(null);
         retainedHome = input.read("RetainedHome", BlockPos.CODEC).orElse(null);
         restockDay = input.getLongOr("WanderingRestockDay", RibbitTradeState.UNSET_DAY);
+        celestialIdentity = input.getStringOr("WanderingCelestialIdentity", "");
         restocksUsedToday = Math.max(0, Math.min(2, input.getIntOr("WanderingRestocksUsedToday", 0)));
         lastRestockGameTime = input.getLongOr("WanderingLastRestockGameTime", Long.MIN_VALUE);
         schedulerManaged = input.getBooleanOr("SchedulerManaged", false);
@@ -409,7 +412,13 @@ public final class WanderingRibbitEntity extends AbstractVillager implements Geo
 
     /** Reuses Ribbits' normal daily cadence, but resets only trustworthy ORDINARY provider ranges. */
     private void tickOrdinaryProviderRestocks() {
-        long day = Math.floorDiv(this.level().getOverworldClockTime(), 24000L);
+        var time = com.yungnickyoung.minecraft.ribbits.time.CelestialTime.resolve(this.level());
+        long day = time.map(s -> s.phase().day()).orElseGet(() -> Math.floorDiv(this.level().getOverworldClockTime(), 24000L));
+        String identity = time.map(s -> s.identity()).orElse("legacy/24000");
+        if (!identity.equals(celestialIdentity)) {
+            if (restockDay != RibbitTradeState.UNSET_DAY) restockDay = day;
+            celestialIdentity = identity;
+        }
         if (restockDay == RibbitTradeState.UNSET_DAY) {
             restockDay = day;
             lastRestockGameTime = this.level().getGameTime();

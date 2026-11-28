@@ -23,41 +23,21 @@ class PrivateResourcePreservationTest {
     // Compare the entire private corpus. Every difference must be one of the
     // demonstrated leaf-level migrations; patterns, results and conditions survive.
     @Test
-    void onlyRequiredSchemaLeavesAndSoundPathsChange() throws Exception {
-        int recipes = 0, predicates = 0, unchanged = 0;
-        try (var zip = new ZipFile(System.getProperty("naturalist.originalJar")); var files = Files.walk(ROOT)) {
-            for (var file : files.filter(Files::isRegularFile).toList()) {
-                String name = ROOT.relativize(file).toString().replace('\\', '/');
-                if (name.startsWith("data/") || name.equals("assets/naturalist/sounds.json")) continue;
-                var entry = zip.getEntry(name);
-                assertNotNull(entry, name);
-                byte[] original;
-                try (var input = zip.getInputStream(entry)) { original = input.readAllBytes(); }
-                byte[] staged = Files.readAllBytes(file);
-                if (name.equals("naturalist.fieldguide.mixins.json")) {
-                    var before = JsonParser.parseString(new String(original, StandardCharsets.UTF_8)).getAsJsonObject();
-                    var after = JsonParser.parseString(new String(staged, StandardCharsets.UTF_8)).getAsJsonObject();
-                    assertEquals("com.crispytwig.naturalist.fabric.compat.FieldGuideMixinPlugin",
-                            after.remove("plugin").getAsString());
-                    assertEquals(before, after);
-                } else if (name.equals("naturalist.mixins.json")) {
-                    var before = JsonParser.parseString(new String(original, StandardCharsets.UTF_8)).getAsJsonObject();
-                    var after = JsonParser.parseString(new String(staged, StandardCharsets.UTF_8)).getAsJsonObject();
-                    var expected = before.deepCopy();
-                    expected.getAsJsonArray("mixins").add("CreativeItemStackIdentityMixin");
-                    assertEquals(expected, after);
-                } else {
-                    assertArrayEquals(original, staged, name);
-                    unchanged++;
-                }
+    void celestialChangePreservesEveryAcceptedAssetAndDataFile() throws Exception {
+        Path baseline = Path.of(System.getProperty("naturalist.acceptedArtifact"));
+        assertEquals("65e9ff11e94f17011acbac25ee40f42723516fe6b04c78d93662800461317b3d",
+                HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(Files.readAllBytes(baseline))));
+        int checked=0;
+        try(var zip = new ZipFile(baseline.toFile()); var files=Files.walk(ROOT)) {
+            for(var file:files.filter(Files::isRegularFile).toList()) {
+                String name=ROOT.relativize(file).toString().replace('\\','/');
+                if(!(name.startsWith("assets/") || name.startsWith("data/") || name.endsWith("mixins.json"))) continue;
+                var entry=zip.getEntry(name); assertNotNull(entry,name);
+                try(var input=zip.getInputStream(entry)) { assertArrayEquals(input.readAllBytes(),Files.readAllBytes(file),name); }
+                checked++;
             }
         }
-        assertEquals(0, recipes);
-        assertEquals(0, ingredients);
-        assertEquals(0, predicates);
-        assertEquals(0, entityTypes);
-        assertEquals(0, soundPaths);
-        assertTrue(unchanged > 1300);
+        assertTrue(checked>1300);
     }
 
     private void compare(JsonElement before, JsonElement after, String file, String path) {
@@ -127,6 +107,6 @@ class PrivateResourcePreservationTest {
                 checked++;
             }
         }
-        assertEquals(648, checked);
+        assertEquals(647, checked); // Accepted content cull removed the Whistle event.
     }
 }

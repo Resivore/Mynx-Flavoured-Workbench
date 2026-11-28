@@ -370,11 +370,11 @@ public class Lion extends TamableAnimal implements SleepingAnimal, FollowingPet,
 
     @Override
     public boolean canSleep() {
-        long dayTime = this.level().getOverworldClockTime();
+        double dayTime = com.crispytwig.naturalist.time.CelestialTime.phase(this.level()).nominalTicks();
         if (this.isTame() || this.getTarget() != null || this.level().isWaterAt(this.blockPosition())) {
             return false;
         } else {
-            return dayTime > 6000 && dayTime < 13000;
+            return com.crispytwig.naturalist.time.SleepWindows.midday(dayTime);
         }
     }
 

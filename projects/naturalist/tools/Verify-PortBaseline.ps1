@@ -197,7 +197,9 @@ if ($LASTEXITCODE -ne 0) {
     throw "Unable to inspect tracked files: $($trackedProjectFiles -join [Environment]::NewLine)"
 }
 
-$trackedProtectedFiles = @($trackedProjectFiles | Where-Object {
+# The existing source-authored Glow Goop recipe is reviewed public data, not protected upstream content.
+$reviewedRecipe = "$projectPrefix/src/main/resources/data/naturalist/recipe/glow_goop_from_glow_berries.json"
+$trackedProtectedFiles = @($trackedProjectFiles | Where-Object { $_ -ne $reviewedRecipe } | Where-Object {
     $_ -match '/(?:common|fabric)/src/main/resources/' -or
     $_ -match '/build/generated/original-resources/' -or
     $_ -match '/(?:assets|data)/naturalist/' -or

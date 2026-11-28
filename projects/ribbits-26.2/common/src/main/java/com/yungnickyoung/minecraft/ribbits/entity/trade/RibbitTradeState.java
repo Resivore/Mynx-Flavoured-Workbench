@@ -34,10 +34,12 @@ public final class RibbitTradeState {
     private int restocksUsedToday;
     private long lastRestockGameTime = Long.MIN_VALUE;
     private int tradeSchema;
+    private String celestialIdentity = "";
     /** Stable contribution-owned selection IDs; absent entries are rolled once on first materialization. */
     private final Map<String, Integer> externalChoices = new LinkedHashMap<>();
 
     public void read(ValueInput input, boolean musician) {
+        this.celestialIdentity = input.getStringOr("MynxCelestialIdentity", "");
         this.rank = input.getIntOr("MynxTradeRank", musician ? 0 : 1);
         this.xp = input.getIntOr("MynxTradeXp", 0);
         this.gardenerTier1Trades = input.getIntOr("MynxGardenerTier1Trades", -1);
@@ -67,6 +69,7 @@ public final class RibbitTradeState {
     }
 
     public void write(ValueOutput output) {
+        output.putString("MynxCelestialIdentity", this.celestialIdentity);
         output.putInt("MynxTradeRank", this.rank);
         output.putInt("MynxTradeXp", this.xp);
         if (this.gardenerTier1Trades >= 0) {
@@ -94,6 +97,17 @@ public final class RibbitTradeState {
             output.store("MynxExternalTradeChoices", Codec.unboundedMap(Codec.STRING, Codec.INT),
                     Map.copyOf(this.externalChoices));
         }
+    }
+
+    /** Adopt a new day coordinate system without touching offers, stock, XP or selections.
+     * Legacy and reloaded timelines keep today's exact menu; the next real boundary resumes rotation.
+     * Persisting the identity prevents repeated migration on unload/reconnect/restart.
+     */
+    public void adoptCelestialIdentity(String identity, long day) {
+        if (identity.equals(this.celestialIdentity)) return;
+        if (this.restockDay != UNSET_DAY) this.restockDay = day;
+        if (this.chefMenuDay != UNSET_DAY) this.chefMenuDay = day;
+        this.celestialIdentity = identity;
     }
 
     public int rank() { return this.rank; }

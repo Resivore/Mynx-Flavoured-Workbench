@@ -754,8 +754,16 @@ public class RibbitEntity extends AgeableMob implements
         return this.tradeState;
     }
 
+    private long celestialStockDay() {
+        var time = com.yungnickyoung.minecraft.ribbits.time.CelestialTime.resolve(this.level());
+        long day = time.map(s -> s.phase().day()).orElseGet(() ->
+                Math.floorDiv(this.level().getOverworldClockTime(), 24000L));
+        this.tradeState.adoptCelestialIdentity(time.map(s -> s.identity()).orElse("legacy/24000"), day);
+        return day;
+    }
+
     public long currentRestockDay() {
-        long current = Math.floorDiv(this.level().getOverworldClockTime(), 24000L);
+        long current = this.celestialStockDay();
         return this.tradeState.restockDay() == RibbitTradeState.UNSET_DAY
                 ? current
                 : Math.max(current, this.tradeState.restockDay());
@@ -841,7 +849,7 @@ public class RibbitEntity extends AgeableMob implements
         this.resetSpecialPrices();
         if (this.pendingChefDayChange) {
             this.pendingChefDayChange = false;
-            long day = Math.floorDiv(this.level().getOverworldClockTime(), 24000L);
+            long day = this.celestialStockDay();
             if (day > this.tradeState.restockDay()) {
                 this.beginNewStockDay(day);
             }
@@ -904,9 +912,9 @@ public class RibbitEntity extends AgeableMob implements
     }
 
     private void initializeRestockDayIfNeeded() {
+        this.celestialStockDay();
         if (this.tradeState.restockDay() == RibbitTradeState.UNSET_DAY) {
-            this.tradeState.restockDay(Math.floorDiv(
-                    this.level().getOverworldClockTime(), 24000L));
+            this.tradeState.restockDay(this.celestialStockDay());
             this.tradeState.restocksUsedToday(0);
             this.tradeState.lastRestockGameTime(this.level().getGameTime());
         }
@@ -914,7 +922,7 @@ public class RibbitEntity extends AgeableMob implements
 
     private void handleDailyStockBoundary() {
         this.initializeRestockDayIfNeeded();
-        long day = Math.floorDiv(this.level().getOverworldClockTime(), 24000L);
+        long day = this.celestialStockDay();
         if (!RibbitRestockPolicy.beginsFreshDay(this.tradeState.restockDay(), day)) {
             return;
         }

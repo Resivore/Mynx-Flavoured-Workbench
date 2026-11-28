@@ -15,6 +15,60 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /** Source-level persistence and entity integration contracts that do not require a game launch. */
 class RibbitEconomyPersistenceContractTest {
+    @Test
+    void celestialMigrationPreservesSelectionsStockAndProgressAndRunsOnlyOnce() {
+        RibbitTradeState state = new RibbitTradeState();
+        state.restockDay(301); state.chefMenuDay(301); state.chefMenu(1,7);
+        state.chefMasterSpecialty(5); state.rank(3); state.xp(400);
+        state.restocksUsedToday(2); state.lastRestockGameTime(5000);
+        state.sorcererBenzeneGate(true); state.externalChoice("provider:selection",2);
+        state.adoptCelestialIdentity("minecraft:overworld/72000",100);
+        assertEquals(100,state.restockDay()); assertEquals(100,state.chefMenuDay());
+        assertEquals(7,state.chefMenu(1)); assertEquals(5,state.chefMasterSpecialty());
+        assertEquals(3,state.rank()); assertEquals(400,state.xp());
+        assertEquals(2,state.restocksUsedToday()); assertEquals(5000,state.lastRestockGameTime());
+        assertTrue(state.sorcererBenzeneGate()); assertEquals(2,state.externalChoice("provider:selection"));
+        state.adoptCelestialIdentity("minecraft:overworld/72000",101);
+        assertEquals(100,state.restockDay()); // next boundary remains visible to ordinary daily logic
+        assertTrue(RibbitRestockPolicy.beginsFreshDay(state.restockDay(),101));
+        state.adoptCelestialIdentity("minecraft:overworld/48000",151);
+        assertEquals(151,state.restockDay()); assertEquals(7,state.chefMenu(1));
+        assertEquals(2,state.restocksUsedToday());
+    }
+
+    @Test
+    void savedCelestialIdentitySurvivesReloadWithoutAnotherMigration() {
+        java.util.Map<String,Object> saved = new java.util.HashMap<>();
+        var output=org.mockito.Mockito.mock(net.minecraft.world.level.storage.ValueOutput.class, invocation -> {
+            Object[] a=invocation.getArguments();
+            if(a.length>=2 && a[0] instanceof String) saved.put((String)a[0],a[a.length-1]);
+            return org.mockito.Answers.RETURNS_DEFAULTS.answer(invocation);
+        });
+        RibbitTradeState state=new RibbitTradeState();
+        state.restockDay(302); state.chefMenuDay(302); state.chefMenu(2,9);
+        state.restocksUsedToday(2);state.lastRestockGameTime(12345);
+        state.rank(3);state.xp(200);state.sorcererBenzeneGate(true);state.chefMasterSpecialty(8);
+        state.externalChoice("test:saved",3);
+        state.adoptCelestialIdentity("minecraft:overworld/72000",100); state.write(output);
+        var input=org.mockito.Mockito.mock(net.minecraft.world.level.storage.ValueInput.class, invocation -> {
+            Object[] a=invocation.getArguments();
+            if(a.length>0 && a[0] instanceof String key) {
+                if(invocation.getMethod().getName().equals("read")) return java.util.Optional.ofNullable(saved.get(key));
+                if(invocation.getMethod().getName().startsWith("get") && a.length==2) return saved.getOrDefault(key,a[1]);
+            }
+            return org.mockito.Answers.RETURNS_DEFAULTS.answer(invocation);
+        });
+        RibbitTradeState reloaded=new RibbitTradeState();reloaded.read(input,false);
+        reloaded.adoptCelestialIdentity("minecraft:overworld/72000",101);
+        assertEquals(100,reloaded.restockDay());assertEquals(100,reloaded.chefMenuDay());
+        assertEquals(9,reloaded.chefMenu(2));assertEquals(2,reloaded.restocksUsedToday());
+        assertEquals(12345,reloaded.lastRestockGameTime());assertEquals(200,reloaded.xp());
+        assertEquals(3,reloaded.rank());assertTrue(reloaded.sorcererBenzeneGate());
+        assertEquals(8,reloaded.chefMasterSpecialty());assertEquals(3,reloaded.externalChoice("test:saved"));
+        assertTrue(RibbitRestockPolicy.beginsFreshDay(reloaded.restockDay(),101));
+        assertFalse(RibbitRestockPolicy.beginsFreshDay(reloaded.restockDay(),99));
+    }
+
     private static final Path PROJECT_ROOT = Path.of(System.getProperty("projectRoot"));
 
     @Test
@@ -163,7 +217,7 @@ class RibbitEconomyPersistenceContractTest {
                 "public long currentRestockDay()",
                 "public boolean isTrading()");
 
-        assertTrue(restock.contains("Math.floorDiv(this.level().getOverworldClockTime(), 24000L)"));
+        assertTrue(restock.contains("this.celestialStockDay()"));
         assertTrue(restock.contains("Math.max(current, this.tradeState.restockDay())"),
                 "backward time changes cannot manufacture new days");
         assertTrue(restock.contains("RibbitRestockPolicy.mayOrdinarilyRestock("));

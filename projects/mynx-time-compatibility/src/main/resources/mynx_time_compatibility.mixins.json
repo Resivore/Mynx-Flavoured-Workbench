@@ -1,0 +1,6 @@
+{
+  "required": true, "package": "dev.resivore.mynxtime.mixin", "compatibilityLevel": "JAVA_25",
+  "plugin": "dev.resivore.mynxtime.ProviderMixins",
+  "mixins": ["BetterDaysTimeServiceMixin"], "client": ["XaeroClockMixin"],
+  "injectors": {"defaultRequire": 1}
+}
