@@ -20,7 +20,8 @@
       "Recolor all five native BBB and four native Macaw's Windows Red Sandstone forms in Foundation, retaining provider geometry, state selection and decorative artwork.",
       "Maintain the existing Cut Red Sandstone side overlay on smooth blocks and slabs using the exact Matcha side artwork and the original per-tile masks.",
       "Foundation v11 preserves the Goop palette for Silver Birch, restores ordinary Birch and its provider artwork, and adds Wisteria and Silver Birch to the existing plank CTM system. The log-top sprites remain in Mynx Trees. Unrelated foliage, Red Sandstone, Nether and End entries retain their previous payloads.",
-      "Adds 18 aliases of existing helmet icons and equipment textures for five armor families. The v12 asset payloads are preserved byte for byte."
+      "Adds 18 aliases of existing helmet icons and equipment textures for five armor families. The v12 asset payloads are preserved byte for byte.",
+      "Restores 319 historical and dormant Matcha item-model identities while preserving all v13 assets and reusing equivalent current models. All 284 audited historical stack identities resolve; unresolved dormant/predicate references and the separate crafted-shears/JEI discrepancy are documented in reports/v14-assets.md."
     ],
     "boundaries": {
       "owned_paths": [
@@ -78,29 +79,41 @@
       {
         "type": "RESOURCE_PACK",
         "identifier": "MF_RP_1_12_3_26_2.zip",
-        "requirement": "Identifier reference for the 1.12.5 distribution",
-        "reason": "Provides model and equipment routes for the existing armor overrides."
+        "requirement": "Lower-priority official client input for the 1.12.5 data distribution, SHA-256 6b76122a3db1f299816efb3627e5a28f7f121a4edbd33e4de19ca9427955a8b7",
+        "reason": "Provides canonical current item models, artwork and equipment routes reused by the historical compatibility bridge."
+      },
+      {
+        "type": "RESOURCE_PACK",
+        "identifier": "Foundation v13.zip",
+        "requirement": "Exact v14 build input, SHA-256 fbdf6df9962cf99b0f806f1be2974b16753efdb83687045c531c8e90a0791478",
+        "reason": "Preserves every existing asset payload and all Foundation artwork/precedence."
+      },
+      {
+        "type": "RESOURCE_PACK",
+        "identifier": "Matcha_Flavoured_1_12_1.zip",
+        "requirement": "Historical definition/artwork reference, SHA-256 853069915909f7a8ade6a4476bea65e93f4b8d1bd33221939397c48f15b48325",
+        "reason": "Supplies additional historical selectors and authoritative original artwork for recoverable dormant identities."
       }
     ]
   },
   "state": {
-    "milestone": "Adds 18 aliases of existing helmet icons and equipment textures for five armor families. The v12 asset payloads are preserved byte for byte. Coordinated static checks passed. Minecraft runtime verification is pending.",
+    "milestone": "Restores 319 historical and dormant Matcha item-model identities while preserving all v13 assets and reusing equivalent current models. Static checks: 879 roots, 338 failures before and 19 explicitly documented unresolved roots after; all 268 + 16 audited historical stack identities pass. Owner reports Copper Shears crafted after the 1.12.5 update and Beacon Kindling shown in JEI with missing textures; exact observed components/resource order were not supplied, and their cause remains unresolved. v14 runtime verification is pending.",
     "releases": {
       "current": {
-        "version": "v13",
-        "canary": 9,
-        "embedded_version": "v13",
+        "version": "v14",
+        "canary": 10,
+        "embedded_version": "v14",
         "artifact": {
-          "filename": "Foundation v13.zip",
-          "sha256": "fbdf6df9962cf99b0f806f1be2974b16753efdb83687045c531c8e90a0791478"
+          "filename": "Foundation v14.zip",
+          "sha256": "9925c8f6ddd6e20b3e623d6196f1bd8cb6d575a2963eb9be40b691756866f123"
         },
-        "built_at": "2026-11-24T16:21:22.348510Z",
-        "source_commit": "1ce48a4c2b288c0a18d71e625531e56b618b7ae7",
+        "built_at": "2026-11-28T21:20:33.771743Z",
+        "source_commit": "ef7ebe493b028360ffd1846ab0d9fbb9c8e04f33",
         "runtime_dependency_policy": {
           "contract": "CAPABILITY_OR_PROVIDER",
           "exceptions": []
         },
-        "summary": "Restores existing Foundation armor artwork at the 18 texture identifiers now used by the Matcha client pack."
+        "summary": "Restores 319 historical and dormant Matcha item-model identities while preserving all v13 assets and reusing equivalent current models."
       },
       "accepted": null,
       "rollback": null,
@@ -114,10 +127,10 @@
     "blocker": null
   },
   "synchronization": {
-    "revision": 9,
-    "activity_at": "2026-11-24T16:34:20Z",
-    "updated_at": "2026-11-24T16:34:20Z",
-    "last_codex_at": "2026-11-24T16:34:20Z",
-    "source_commit": "1ce48a4c2b288c0a18d71e625531e56b618b7ae7"
+    "revision": 10,
+    "activity_at": "2026-11-28T21:22:48.500637Z",
+    "updated_at": "2026-11-28T21:22:48.500637Z",
+    "last_codex_at": "2026-11-28T21:22:48.500637Z",
+    "source_commit": "ef7ebe493b028360ffd1846ab0d9fbb9c8e04f33"
   }
 }
