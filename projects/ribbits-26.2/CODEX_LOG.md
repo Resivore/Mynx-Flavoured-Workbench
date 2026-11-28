@@ -376,3 +376,14 @@
 - Artifact: C28 `ribbits-private-reconstruction-4.1.6+26.2-matcha125-menu-canary28.jar`, 3,383,342 bytes, SHA-256 `9e462df87c704542fa0f85d97d16857823c59b4192f2b03a4c333f3af3b91236`, built_at `2026-11-24T16:10:46.089075Z`, artifact source `1ce48a4c2b288c0a18d71e625531e56b618b7ae7`.
 - Result: ACTIVE, STATIC_PASS.
 - Next state: Follow TESTING.md and record owner-directed runtime observations against this release.
+
+## 2026-11-28T21:44:23.868197Z — Finalize celestial compatibility Canary 29
+
+- Revision: 38
+- Source checkpoint: `9f3b25e4a46e44f1ba73c8b38a538efea4928826`
+- Changes: All five daily merchant reads now resolve the active celestial period. Persisted clock/period identity conservatively rebases saved daily labels once without clearing stock, menus, offers, uses, cooldowns, XP or gates. Elapsed restock spacing and Wandering scheduling remain unchanged.
+- Build/static: Java 25 / Gradle 9.6.1 / Loom 1.17.19 final build passed. 180 Java tests passed with zero failures or skips, including official Matcha fingerprints and persisted merchant migration. All 55 private-resource Python tests and production Mixin checks passed. Final private JAR passed 363 resource / 266 strict JSON checks with zero errors or blockers.
+- Runtime: RUNTIME_UNTESTED. No Minecraft world or gameplay/testing profile was launched, inspected or modified; only the specifically attached Better Days JAR was read. No live configuration or deployment record changed. Prior accepted releases retain their exact identities and evidence.
+- Artifact: C29 `ribbits-private-reconstruction-4.1.6+26.2-celestial-canary29.jar`, 3,390,708 bytes, SHA-256 `9290ae7620f87f3541fdc1c4ffb6135448f7c0879948132bcbd21235813ff75f`, finalized built_at `2026-11-28T21:44:23.868197Z`, source `9f3b25e4a46e44f1ba73c8b38a538efea4928826`.
+- Result: ACTIVE / STATIC_PASS; canonical local artifact retention passed with exact filename and SHA-256 in the primary checkout.
+- Next state: Follow TESTING.md for owner-directed runtime evidence against this exact release.

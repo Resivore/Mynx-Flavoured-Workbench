@@ -99,3 +99,14 @@
 - Artifact: Accepted/current `naturalist-2.0.3+26.2-port-canary8.jar`, SHA-256 `65e9ff11e94f17011acbac25ee40f42723516fe6b04c78d93662800461317b3d`, source `637ba2f7f5c6916fa1451449f8d4e05b25b75eed`.
 - Result: ACCEPTED — exact current release is `READY_TO_TEST_VERIFIED` and `RUNTIME_PASS`; no blocker is recorded.
 - Next state: Retain this exact identity for future regression testing; do not transfer this PASS to another artifact, version, hash, or source checkpoint.
+
+## 2026-11-28T21:44:23.894513Z — Finalize celestial compatibility Canary 9
+
+- Revision: 14
+- Source checkpoint: `9f3b25e4a46e44f1ba73c8b38a538efea4928826`
+- Changes: Replaced the five confirmed fixed/absolute clock consumers with recurring normalized celestial windows; preserved species gates and elapsed timers. Snake wraps its original 28000 endpoint into the following dawn. Accepted C8 assets/data remain byte-identical. Updated stale static verifier expectations for already-retained C8 content.
+- Build/static: Java 25 / Gradle 9.6.1 / Loom 1.17.19 final build passed. 199 Java tests across seven suites passed with zero failures or skips, including exhaustive daily windows across four periods and three days. Seven focused PowerShell verifiers passed. Accepted C8 resource parity and packaged source-checkpoint metadata passed.
+- Runtime: RUNTIME_UNTESTED. No Minecraft world or gameplay/testing profile was launched, inspected or modified; only the specifically attached Better Days JAR was read. No live configuration or deployment record changed. Prior accepted releases retain their exact identities and evidence.
+- Artifact: C9 `naturalist-2.0.3+26.2-celestial-canary9.jar`, 11,046,929 bytes, SHA-256 `f8ffdacb03795a51434ba2a981407294223f58a3e14a4505e4c3c877460eba2d`, finalized built_at `2026-11-28T21:44:23.894513Z`, source `9f3b25e4a46e44f1ba73c8b38a538efea4928826`.
+- Result: ACTIVE / STATIC_PASS; canonical local artifact retention passed with exact filename and SHA-256 in the primary checkout.
+- Next state: Follow TESTING.md for owner-directed runtime evidence against this exact release.

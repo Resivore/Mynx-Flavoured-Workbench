@@ -1,0 +1,110 @@
+{
+  "$schema": "../../schemas/workbench-status.schema.json",
+  "schema_version": 3,
+  "identity": {
+    "uuid": "199b8b89-d2d8-4384-a40c-771e41d65ba6",
+    "name": "Mynx Time Compatibility",
+    "project_id": "mynx-time-compatibility",
+    "aliases": [],
+    "legacy_names": [],
+    "legacy_ids": []
+  },
+  "definition": {
+    "lifecycle": "ACTIVE",
+    "goals": [
+      "Keep optional Xaero and Better Days consumers aligned with the effective Overworld celestial timeline without replacing provider behavior."
+    ],
+    "scope": [
+      "Active-timeline and synchronized-clock resolution; optional isolated Xaero client display and Better Days rate-selection/clock seams; configurable exact 2:1 duration policy and verified native Matcha sleep ownership."
+    ],
+    "boundaries": {
+      "owned_paths": [
+        "projects/mynx-time-compatibility"
+      ],
+      "exclusions": [
+        "No global clock-getter replacement, Matcha timeline mutation, elapsed timer scaling, provider redistribution, mandatory sibling-project dependency, live configuration changes or deployment.",
+        "Only one positive periodic active SUN_ANGLE timeline is supported; ambiguous or nonperiodic definitions are not guessed."
+      ]
+    },
+    "dependencies": [
+      {
+        "type": "MOD",
+        "identifier": "minecraft",
+        "requirement": "26.2",
+        "reason": "Target Minecraft timeline and synchronized clock API."
+      },
+      {
+        "type": "MOD",
+        "identifier": "fabricloader",
+        "requirement": ">=0.19.3",
+        "reason": "Stable loader and optional provider detection."
+      },
+      {
+        "type": "TOOL",
+        "identifier": "java",
+        "requirement": "25",
+        "reason": "Required target toolchain."
+      },
+      {
+        "type": "TOOL",
+        "identifier": "gradle",
+        "requirement": "9.6.1",
+        "reason": "Tracked build wrapper."
+      },
+      {
+        "type": "TOOL",
+        "identifier": "fabric-loom",
+        "requirement": "1.17.19",
+        "reason": "Pinned build plugin."
+      },
+      {
+        "type": "MOD",
+        "identifier": "xaerominimap",
+        "requirement": "optional; reference 26.4.2 with XaeroLib 1.7.1",
+        "reason": "Client display seam verified against exact reference; not required or bundled and no runtime version ceiling."
+      },
+      {
+        "type": "MOD",
+        "identifier": "betterdays",
+        "requirement": "optional; reference 4.1.1.7 with WhiteNoise 2.2.1",
+        "reason": "Attached provider verified; server rate seam is optional, unbundled and has no runtime version ceiling."
+      }
+    ]
+  },
+  "state": {
+    "milestone": "Corrects optional Xaero clock/day display and Better Days recurring rate selection using the active celestial timeline. Static verification passed; owner-directed Minecraft runtime checks remain pending.",
+    "releases": {
+      "current": {
+        "version": "0.1.0-canary1",
+        "canary": 1,
+        "artifact": {
+          "filename": "mynx-time-compatibility-0.1.0-canary1.jar",
+          "sha256": "1d7e2f5d8ddc978118c9a4590fabe50976f8b467b9b9fd6777caeb9974edf5a8"
+        },
+        "built_at": "2026-11-28T21:44:23.854912Z",
+        "source_commit": "9f3b25e4a46e44f1ba73c8b38a538efea4928826",
+        "summary": "Corrects optional Xaero clock/day display and Better Days recurring rate selection using the active celestial timeline.",
+        "runtime_dependency_policy": {
+          "contract": "CAPABILITY_OR_PROVIDER",
+          "exceptions": []
+        }
+      },
+      "accepted": null,
+      "rollback": null,
+      "accepted_current": "NO_ACCEPTED",
+      "accepted_rollback": "NO_ROLLBACK"
+    },
+    "validation": {
+      "build": "STATIC_PASS",
+      "runtime": "RUNTIME_UNTESTED"
+    },
+    "blocker": null
+  },
+  "synchronization": {
+    "revision": 1,
+    "activity_at": "2026-11-28T21:44:23.854912Z",
+    "updated_at": "2026-11-28T21:44:23.854912Z",
+    "last_codex_at": "2026-11-28T21:44:23.854912Z",
+    "source_commit": "9f3b25e4a46e44f1ba73c8b38a538efea4928826"
+  }
+}

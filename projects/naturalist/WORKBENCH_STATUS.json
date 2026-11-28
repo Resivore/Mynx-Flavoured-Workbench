@@ -16,7 +16,7 @@
     ]
   },
   "definition": {
-    "lifecycle": "ACCEPTED",
+    "lifecycle": "ACTIVE",
     "goals": [
       "Maintain the selected Naturalist 2.0.3 Fabric gameplay roster on Minecraft Java 26.2.",
       "Retain only animals, variant systems, eggs, Glow Goop, capture net, buckets, Knapsack, music discs, and their required assets/data; use vanilla replacements for retired custom material drops."
@@ -24,7 +24,8 @@
     "scope": [
       "Maintain the 26.2 persistence, rendering, behavior, egg/hatching, and client-item migrations for the retained roster.",
       "Retain 49 entity types, 47 retained variant entities, legacy variant decoding, and selected upstream geometry/assets through the hash-verified private staging path.",
-      "Do not reintroduce retired custom foods/materials, Ant/ant hill/carried-food systems, snail shells, Froglass, Shellstone, antivenom, Whistle, plush bear, or protected-resource redistribution; retained tameable pets use owner-authorized empty-hand secondary-use FOLLOW/WANDER/STAY cycling."
+      "Do not reintroduce retired custom foods/materials, Ant/ant hill/carried-food systems, snail shells, Froglass, Shellstone, antivenom, Whistle, plush bear, or protected-resource redistribution; retained tameable pets use owner-authorized empty-hand secondary-use FOLLOW/WANDER/STAY cycling.",
+      "Replaced the five confirmed fixed/absolute clock consumers with recurring normalized celestial windows; preserved species gates and elapsed timers. Snake wraps its original 28000 endpoint into the following dawn. Accepted C8 assets/data remain byte-identical. Updated stale static verifier expectations for already-retained C8 content."
     ],
     "boundaries": {
       "owned_paths": [
@@ -89,22 +90,22 @@
     ]
   },
   "state": {
-    "milestone": "Exact current 2.0.3+26.2-port-canary8 is ACCEPTED in Workbench Stack v27 after the user's 2026-09-06 user-reported external aggregate PASS. Artifact naturalist-2.0.3+26.2-port-canary8.jar SHA-256 65e9ff11e94f17011acbac25ee40f42723516fe6b04c78d93662800461317b3d and source 637ba2f7f5c6916fa1451449f8d4e05b25b75eed were bound exactly; No Test Slot deployment or slot history was created; Slot A remained empty and Slot B was preserved.",
+    "milestone": "Makes Bear, Capybara, Lion, Snake and Tiger daily behavior recur with the active celestial timeline. Static verification passed; owner-directed Minecraft runtime checks remain pending.",
     "releases": {
       "current": {
-        "version": "2.0.3+26.2-port-canary8",
-        "canary": 8,
+        "version": "2.0.3+26.2-celestial-canary9",
+        "canary": 9,
         "artifact": {
-          "filename": "naturalist-2.0.3+26.2-port-canary8.jar",
-          "sha256": "65e9ff11e94f17011acbac25ee40f42723516fe6b04c78d93662800461317b3d"
+          "filename": "naturalist-2.0.3+26.2-celestial-canary9.jar",
+          "sha256": "f8ffdacb03795a51434ba2a981407294223f58a3e14a4505e4c3c877460eba2d"
         },
-        "built_at": "2026-09-06T03:54:43.3216927Z",
-        "source_commit": "637ba2f7f5c6916fa1451449f8d4e05b25b75eed",
+        "built_at": "2026-11-28T21:44:23.894513Z",
+        "source_commit": "9f3b25e4a46e44f1ba73c8b38a538efea4928826",
+        "summary": "Makes Bear, Capybara, Lion, Snake and Tiger daily behavior recur with the active celestial timeline.",
         "runtime_dependency_policy": {
           "contract": "CAPABILITY_OR_PROVIDER",
           "exceptions": []
-        },
-        "summary": "Maintains the selected Naturalist gameplay roster for Minecraft 26.2 Fabric."
+        }
       },
       "accepted": {
         "version": "2.0.3+26.2-port-canary8",
@@ -121,21 +122,35 @@
         },
         "summary": "Maintains the selected Naturalist gameplay roster for Minecraft 26.2 Fabric."
       },
-      "rollback": null,
-      "accepted_current": "CURRENT_IS_ACCEPTED",
-      "accepted_rollback": "NO_ROLLBACK"
+      "rollback": {
+        "version": "2.0.3+26.2-port-canary8",
+        "canary": 8,
+        "artifact": {
+          "filename": "naturalist-2.0.3+26.2-port-canary8.jar",
+          "sha256": "65e9ff11e94f17011acbac25ee40f42723516fe6b04c78d93662800461317b3d"
+        },
+        "built_at": "2026-09-06T03:54:43.3216927Z",
+        "source_commit": "637ba2f7f5c6916fa1451449f8d4e05b25b75eed",
+        "runtime_dependency_policy": {
+          "contract": "CAPABILITY_OR_PROVIDER",
+          "exceptions": []
+        },
+        "summary": "Maintains the selected Naturalist gameplay roster for Minecraft 26.2 Fabric."
+      },
+      "accepted_current": "CURRENT_DIFFERS_FROM_ACCEPTED",
+      "accepted_rollback": "ACCEPTED_IS_ROLLBACK"
     },
     "validation": {
       "build": "STATIC_PASS",
-      "runtime": "RUNTIME_PASS"
+      "runtime": "RUNTIME_UNTESTED"
     },
     "blocker": null
   },
   "synchronization": {
-    "revision": 13,
-    "activity_at": "2026-09-07T04:02:00Z",
-    "updated_at": "2026-09-07T04:02:00Z",
-    "last_codex_at": "2026-09-07T04:02:00Z",
-    "source_commit": "274e9b7e36a1c2b53395c725f1fc9f2fed4ad2e0"
+    "revision": 14,
+    "activity_at": "2026-11-28T21:44:23.894513Z",
+    "updated_at": "2026-11-28T21:44:23.894513Z",
+    "last_codex_at": "2026-11-28T21:44:23.894513Z",
+    "source_commit": "9f3b25e4a46e44f1ba73c8b38a538efea4928826"
   }
 }

@@ -41,7 +41,8 @@
       "Display Drop Leaf while preserving ribbits:chute_leaf registry/save identity; use the exact latest 16x16 inventory PNG independently from the earlier closed-back sprite through a render-only auxiliary chute_leaf_closed model, derive only the deployed open model from the donor Wandering Ribbit entity's rain-held umbrella_leaf/grip/leaf2 geometry, and expose the exact 128x128 donor entity PNG through an item-atlas-safe Ribbits texture path while preserving renderer attachment, first-person presentation, activation, and movement behavior.",
       "Maintain ribbits:small_brown_toadstool as a distinct small-plant counterpart to ribbits:toadstool with the same placement, shape, ordinary drop and pick-block, default stacking, Creative exposure, and 0.65 compost behavior; exact volumetric Matcha-donor models; an exact vanilla 0.4 huge-growth attempt followed by same-color patch fallback; crossed vanilla huge-mushroom shapes using existing Ribbits cap and stem identities; and deterministic future-only Ribbit-village red/brown variation without ordinary biome generation or retrofit.",
       "Rebinds fingerprinted stack and compass lookups, Opal and heart matching. The historical Estus Flask stack identifies the retired saved offer. The private assembler verifies the exact public resource against the packaged JAR.",
-      "Preserves sixteen prior Chef entries, appends the approved 28 recipe stacks, and migrates four saved Sorcerer ranks into three while preserving XP, gates, surviving offers and restock state."
+      "Preserves sixteen prior Chef entries, appends the approved 28 recipe stacks, and migrates four saved Sorcerer ranks into three while preserving XP, gates, surviving offers and restock state.",
+      "All five daily merchant reads now resolve the active celestial period. Persisted clock/period identity conservatively rebases saved daily labels once without clearing stock, menus, offers, uses, cooldowns, XP or gates. Elapsed restock spacing and Wandering scheduling remain unchanged."
     ],
     "boundaries": {
       "owned_paths": [
@@ -129,14 +130,14 @@
       {
         "type": "TOOL",
         "identifier": "gradle",
-        "requirement": "9.5.1",
-        "reason": "Exact tracked wrapper version used for Canary 8 controlled builds."
+        "requirement": "9.6.1",
+        "reason": "Exact build tool used for the celestial compatibility successor; runtime dependency predicates are unchanged."
       },
       {
         "type": "TOOL",
         "identifier": "fabric-loom",
-        "requirement": "1.15.5",
-        "reason": "Exact build plugin used for Canary 8 controlled builds."
+        "requirement": "1.17.19",
+        "reason": "Exact build tool used for the celestial compatibility successor; runtime dependency predicates are unchanged."
       },
       {
         "type": "TOOL",
@@ -195,18 +196,18 @@
     ]
   },
   "state": {
-    "milestone": "Preserves sixteen prior Chef entries, appends the approved 28 recipe stacks, and migrates four saved Sorcerer ranks into three while preserving XP, gates, surviving offers and restock state. Coordinated static checks passed. Minecraft runtime verification is pending.",
+    "milestone": "Aligns daily merchant stock and Chef menus with the celestial day while preserving saved offers and progression. Static verification passed; owner-directed Minecraft runtime checks remain pending.",
     "releases": {
       "current": {
-        "version": "4.1.6+26.2-matcha125-menu-canary28",
-        "canary": 28,
+        "version": "4.1.6+26.2-celestial-canary29",
+        "canary": 29,
         "artifact": {
-          "filename": "ribbits-private-reconstruction-4.1.6+26.2-matcha125-menu-canary28.jar",
-          "sha256": "9e462df87c704542fa0f85d97d16857823c59b4192f2b03a4c333f3af3b91236"
+          "filename": "ribbits-private-reconstruction-4.1.6+26.2-celestial-canary29.jar",
+          "sha256": "9290ae7620f87f3541fdc1c4ffb6135448f7c0879948132bcbd21235813ff75f"
         },
-        "built_at": "2026-11-24T16:10:46.089075Z",
-        "source_commit": "1ce48a4c2b288c0a18d71e625531e56b618b7ae7",
-        "summary": "Expands the Chef catalog to 44 foods and retires the Sorcerer’s Estus Flask offer and Flask Sage rank.",
+        "built_at": "2026-11-28T21:44:23.868197Z",
+        "source_commit": "9f3b25e4a46e44f1ba73c8b38a538efea4928826",
+        "summary": "Aligns daily merchant stock and Chef menus with the celestial day while preserving saved offers and progression.",
         "runtime_dependency_policy": {
           "contract": "CAPABILITY_OR_PROVIDER",
           "exceptions": []
@@ -227,9 +228,23 @@
         },
         "summary": "Maintains the private Mynx downstream Ribbits build with documented intentional deviations."
       },
-      "rollback": null,
+      "rollback": {
+        "version": "4.1.6+26.2-matcha125-menu-canary28",
+        "canary": 28,
+        "artifact": {
+          "filename": "ribbits-private-reconstruction-4.1.6+26.2-matcha125-menu-canary28.jar",
+          "sha256": "9e462df87c704542fa0f85d97d16857823c59b4192f2b03a4c333f3af3b91236"
+        },
+        "built_at": "2026-11-24T16:10:46.089075Z",
+        "source_commit": "1ce48a4c2b288c0a18d71e625531e56b618b7ae7",
+        "summary": "Expands the Chef catalog to 44 foods and retires the Sorcerer’s Estus Flask offer and Flask Sage rank.",
+        "runtime_dependency_policy": {
+          "contract": "CAPABILITY_OR_PROVIDER",
+          "exceptions": []
+        }
+      },
       "accepted_current": "CURRENT_DIFFERS_FROM_ACCEPTED",
-      "accepted_rollback": "NO_ROLLBACK"
+      "accepted_rollback": "ROLLBACK_DIFFERS_FROM_ACCEPTED"
     },
     "validation": {
       "build": "STATIC_PASS",
@@ -238,10 +253,10 @@
     "blocker": null
   },
   "synchronization": {
-    "revision": 37,
-    "activity_at": "2026-11-24T16:34:20Z",
-    "updated_at": "2026-11-24T16:34:20Z",
-    "last_codex_at": "2026-11-24T16:34:20Z",
-    "source_commit": "1ce48a4c2b288c0a18d71e625531e56b618b7ae7"
+    "revision": 38,
+    "activity_at": "2026-11-28T21:44:23.868197Z",
+    "updated_at": "2026-11-28T21:44:23.868197Z",
+    "last_codex_at": "2026-11-28T21:44:23.868197Z",
+    "source_commit": "9f3b25e4a46e44f1ba73c8b38a538efea4928826"
   }
 }
