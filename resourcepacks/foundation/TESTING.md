@@ -1,5 +1,32 @@
 # Foundation verification
 
+## Canary 10 / v14 historical item compatibility
+
+Use `Foundation v14.zip`, SHA-256 `9925c8f6ddd6e20b3e623d6196f1bd8cb6d575a2963eb9be40b691756866f123`, above the official `MF_RP_1_12_3_26_2.zip` in an owner-directed Minecraft Java 26.2 session. The resource changes have passed static validation only. No profile or live instance was accessed during implementation.
+
+The owner reported missing textures on Copper Shears **crafted after updating to Matcha 1.12.5** and on Beacon Kindling **displayed in JEI, not acquired**. Their exact item components and loaded resource stack remain unknown. The current recipe/display chains resolve statically even with v13; do not assume the historical bridge establishes a fix for those observations.
+
+1. Record the exact enabled client packs and order, current mod identities, and any resource reload/model errors. Craft new Copper Shears, inspect inventory and both held views, and record the resulting `minecraft:item_model`. Compare with the same item's JEI output. If the current `matcha:copper_shears` still fails, retain that evidence rather than classifying the stack as historical.
+2. Check Copper Shears in both `matcha:` and historical `minecraft:` namespaces at damage 0, 60, 61, 120, 121, 180, 181 and 299. Confirm the four original/exposed/weathered/oxidized appearances, including transitions at 61, 121 and 181. Owner-created controlled fixtures may additionally check the selector's 999 boundary and final fallback; do not alter a valued gameplay stack for these checks.
+3. Inspect Beacon Kindling in JEI's ingredient list, its crafting output, and the Enderscape Void Campfire ingredient display. Compare a fresh crafted stack with controlled current and historical model fixtures. Record the exact item-model component for a failing representation where available. Check GUI and held views. Its entity-data/gameplay behavior was not changed.
+4. Check representative historical tools, armor, bows while drawing, crossbows in their charged states, dyed armor and all other conditional branches relevant to the saved stacks you use. Compare current/historical equivalent helmets from Bronze/Hepatizon, Shakudo, Steel, Electrum and Sturdy Leather; both identities must receive the existing Foundation treatment. Verify dyed overlays and equipped armor as separate controls. Bronze Sword and Brachio Chicken Nugget intentionally retain their distinct historical artwork.
+5. Check the eight recovered dormant current definitions only with owner-created controlled fixtures if desired: Amnestic, Cold Freshwater, Cold Saltwater, Dandelion Classic, Electrum Horse Armor, Pumpkin Slice, Tropical Freshwater and Warm Saltwater. They are not asserted to have current acquisition producers. Check the retained vanilla potion fallback and Invisible Item Frame inventory icon/placed visibility separately.
+6. Repeat the retained foliage, Mossy Oak, Birch/Silver Birch/Wisteria, Red Sandstone, Nether/End and CTM checks below. v14 preserves every v13 asset payload; the atlas additions must not disturb ordinary item textures or generated armor trims.
+
+Record observations against this exact artifact. A pass or failure is runtime evidence, not an automatic lifecycle/acceptance decision. The full static coverage, all corrected identities, every unresolved reference and exact archive diff are in [the v14 report](reports/v14-assets.md) and [machine-readable evidence](reports/v14-assets.json). The six unrecoverable dormant current definitions, nine additional dormant historical definitions, two old orphan references and two predicate-only names remain explicitly unsupported; do not expect placeholders.
+
+### Reproduce the static gate
+
+Use Python 3 and the immutable retained inputs. `INPUT_DIRECTORY` must contain `Matcha_Flavoured_1_12_1.zip`, `Matcha_RP_1_12_2_pre.zip`, `MF_DP_1_12_3_26_2.zip` and `MF_RP_1_12_3_26_2.zip`. Pass a native 26.2 client JAR from the build cache as `VANILLA_CLIENT_JAR`; no Minecraft profile is needed. The scripts pin the historical inputs, verify retained current artifact hashes and explicitly report the two known unavailable baseline artifacts. They use only Python's standard library.
+
+```sh
+python -B resourcepacks/foundation/tools/test_asset_resolution.py
+python -B resourcepacks/foundation/tools/verify_foundation_v14.py --inputs INPUT_DIRECTORY --vanilla VANILLA_CLIENT_JAR --pack "resourcepacks/foundation/artifacts/Foundation v14.zip" --report .tmp/foundation-v14/validation.json --catalog .tmp/foundation-v14/catalog.json
+python -B resourcepacks/foundation/tools/build_foundation_v14.py --inputs INPUT_DIRECTORY --vanilla VANILLA_CLIENT_JAR --output .tmp/foundation-v14/reproduced.zip --report .tmp/foundation-v14/reproduced-build.json
+```
+
+Expect 879 checked roots, 338 failures before, 19 explicitly enumerated unresolved roots after, 319 corrected identities, 732 verified PNG streams, no new failure, and all 13 resolver fixtures passing. The original audited 268 + 16 historical stack identities all pass. The rebuild must have the exact current SHA-256 above. Never overwrite the finalized retained artifact merely to run a reproduction check.
+
 ## Canary 9 / v13 Matcha armor
 
 Enable Foundation above MF_RP_1_12_3_26_2.zip. Inspect the inventory helmet and both equipped layers on Bronze/Hepatizon, Shakudo, Steel, Electrum and Sturdy Leather. Check the leather overlay when dyed. Toggle Foundation, reload, and compare with the v12 treatments. Repeat the retained controls below with v13 in the same position.
