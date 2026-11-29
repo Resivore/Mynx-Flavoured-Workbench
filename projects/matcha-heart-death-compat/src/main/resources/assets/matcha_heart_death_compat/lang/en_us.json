@@ -1,4 +1,8 @@
 {
   "item.matcha_heart_death_compat.reinforced_crystal_heart": "Reinforced Crystal Heart",
-  "item.matcha_heart_death_compat.resonant_favour": "Resonant Favour"
+  "item.matcha_heart_death_compat.resonant_favour": "Resonant Favour",
+  "message.matcha_heart_death_compat.crystal_resource": "Crystal Hearts are crafting and trading resources; use a Reinforced Crystal Heart to gain permanent health.",
+  "message.matcha_heart_death_compat.maximum_health": "Maximum permanent health reached (30 hearts).",
+  "tooltip.matcha_heart_death_compat.crystal_resource": "Crafting and trading resource. Dismantles into 14 Divine Fragments.",
+  "tooltip.matcha_heart_death_compat.reinforced_progression": "Main-hand right-click: +1 permanent heart, up to 30 hearts."
 }

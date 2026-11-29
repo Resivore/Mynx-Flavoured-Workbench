@@ -13,17 +13,6 @@ import net.minecraft.sounds.SoundSource;
 final class HeartUseFeedback {
     private static final double CHEST_HEIGHT_FRACTION = 0.65D;
 
-    static final Profile CRYSTAL = new Profile(
-            SoundEvents.BEACON_POWER_SELECT,
-            0.70F,
-            1.15F,
-            ParticleTypes.END_ROD,
-            10,
-            0.22D,
-            0.30D,
-            0.22D,
-            0.015D);
-
     static final Profile REINFORCED = new Profile(
             SoundEvents.BEACON_POWER_SELECT,
             0.75F,
@@ -37,15 +26,15 @@ final class HeartUseFeedback {
 
     private HeartUseFeedback() {}
 
-    static Optional<Profile> profileForSuccessfulUse(Kind kind, int before, int after) {
-        if (after == before) {
+    static Optional<Profile> profileForSuccessfulUse(int before, int after) {
+        if (before >= HeartRules.MATCHA_CAP || after != before + 2) {
             return Optional.empty();
         }
-        return Optional.of(kind == Kind.CRYSTAL ? CRYSTAL : REINFORCED);
+        return Optional.of(REINFORCED);
     }
 
-    static void emitSuccessful(ServerPlayer player, Kind kind, int before, int after) {
-        profileForSuccessfulUse(kind, before, after).ifPresent(profile -> emit(player, profile));
+    static void emitSuccessful(ServerPlayer player, int before, int after) {
+        profileForSuccessfulUse(before, after).ifPresent(profile -> emit(player, profile));
     }
 
     private static void emit(ServerPlayer player, Profile profile) {
@@ -73,11 +62,6 @@ final class HeartUseFeedback {
                 profile.ySpread(),
                 profile.zSpread(),
                 profile.speed());
-    }
-
-    enum Kind {
-        CRYSTAL,
-        REINFORCED
     }
 
     record Profile(

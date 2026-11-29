@@ -8,23 +8,16 @@ final class HeartRulesTest {
         for (int value = 10; value <= 60; value += 2) {
             assertEquals(value, HeartRules.sanitize(value));
             assertEquals(Math.max(10, value - 2), HeartRules.afterDeath(value));
-            assertEquals(value >= 20 && value < 60 ? value + 2 : value, HeartRules.afterCrystal(value));
-            assertEquals(value < 20 ? value + 2 : value, HeartRules.afterReinforced(value));
+            assertEquals(value, HeartRules.afterCrystal(value));
+            assertEquals(value < 60 ? value + 2 : value, HeartRules.afterReinforced(value));
         }
     }
 
-    @Test void crystalMatrix() {
-        assertEquals(22, HeartRules.afterCrystal(20));
-        assertEquals(32, HeartRules.afterCrystal(30));
-        assertEquals(18, HeartRules.afterCrystal(18));
-        assertEquals(60, HeartRules.afterCrystal(60));
-    }
-
-    @Test void reinforcedMatrix() {
-        assertEquals(20, HeartRules.afterReinforced(18));
-        assertEquals(16, HeartRules.afterReinforced(14));
-        assertEquals(20, HeartRules.afterReinforced(20));
-        assertEquals(24, HeartRules.afterReinforced(24));
+    @Test void requestedProgressionMatrix() {
+        for (int hearts : new int[] {5, 9, 10, 20, 29, 30}) {
+            assertEquals(hearts * 2, HeartRules.afterCrystal(hearts * 2));
+            assertEquals(Math.min(30, hearts + 1) * 2, HeartRules.afterReinforced(hearts * 2));
+        }
     }
 
     @Test void deathMatrix() {

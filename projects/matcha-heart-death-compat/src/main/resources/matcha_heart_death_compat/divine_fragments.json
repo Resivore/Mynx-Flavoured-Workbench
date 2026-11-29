@@ -1,0 +1,9 @@
+{
+  "id": "minecraft:turtle_scute",
+  "count": 14,
+  "components": {
+    "minecraft:enchantment_glint_override": true,
+    "minecraft:rarity": "rare",
+    "minecraft:custom_data": { "version": 1 }
+  }
+}

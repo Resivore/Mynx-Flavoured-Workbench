@@ -3,7 +3,7 @@
   "id": "matcha_heart_death_compat",
   "version": "${version}",
   "name": "Matcha Heart / Death Compatibility",
-  "description": "UNTESTED compatibility canary for Matcha Crystal Hearts, persistent death debt, and Echo Shard scarcity.",
+  "description": "Reinforced Crystal Hearts grant permanent health up to 30 hearts; Crystal Hearts are crafting and trading resources. Persistent death debt and Echo Shard scarcity.",
   "authors": [
     "Resivore compatibility workbench"
   ],
@@ -15,6 +15,9 @@
     ],
     "jei_mod_plugin": [
       "dev.resivore.matchaheart.client.HeartJeiPlugin"
+    ],
+    "client": [
+      "dev.resivore.matchaheart.client.HeartTooltips"
     ]
   },
   "mixins": [

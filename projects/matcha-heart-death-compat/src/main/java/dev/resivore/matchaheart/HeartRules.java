@@ -21,12 +21,11 @@ public final class HeartRules {
     }
 
     public static int afterCrystal(int before) {
-        int safe = sanitize(before);
-        return safe >= BASELINE && safe < MATCHA_CAP ? safe + 2 : safe;
+        return sanitize(before);
     }
 
     public static int afterReinforced(int before) {
         int safe = sanitize(before);
-        return safe < BASELINE ? Math.min(BASELINE, safe + 2) : safe;
+        return safe < MATCHA_CAP ? safe + 2 : safe;
     }
 }

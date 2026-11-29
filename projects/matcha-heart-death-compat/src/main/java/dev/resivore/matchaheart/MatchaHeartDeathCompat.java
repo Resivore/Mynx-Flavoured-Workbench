@@ -34,6 +34,7 @@ public final class MatchaHeartDeathCompat implements ModInitializer {
     @Override
     public void onInitialize() {
         HeartItems.register();
+        CrystalHeartDismantlingRecipe.register();
         var container = net.fabricmc.loader.api.FabricLoader.getInstance().getModContainer(MOD_ID).orElseThrow();
         if (!net.fabricmc.fabric.api.resource.v1.ResourceLoader.registerBuiltinPack(
                 Identifier.fromNamespaceAndPath(MOD_ID, "heart_progression"), container,
@@ -88,31 +89,32 @@ public final class MatchaHeartDeathCompat implements ModInitializer {
         }
 
         if (hand != InteractionHand.MAIN_HAND) return InteractionResult.FAIL;
+        if (crystal) {
+            if (player instanceof ServerPlayer serverPlayer) {
+                sanitizeCrystal(stack);
+                serverPlayer.sendOverlayMessage(Component.translatable(
+                        "message.matcha_heart_death_compat.crystal_resource"));
+            }
+            return InteractionResult.FAIL;
+        }
         if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResult.SUCCESS;
-        if (crystal) sanitizeCrystal(stack);
 
         int before = state(serverPlayer);
-        int after = crystal ? HeartRules.afterCrystal(before) : HeartRules.afterReinforced(before);
+        int after = HeartUse.apply(stack, hand, before);
         if (after == before) {
-            Component message = crystal && before < HeartRules.BASELINE
-                    ? Component.literal("Damaged baseline hearts require a Reinforced Crystal Heart")
-                    : reinforced
-                        ? Component.literal("Reinforced Crystal Hearts only repair damaged baseline hearts")
-                        : Component.literal("Maximum Crystal Heart capacity reached");
+            Component message = Component.translatable("message.matcha_heart_death_compat.maximum_health");
             serverPlayer.sendOverlayMessage(message);
             return InteractionResult.FAIL;
         }
-        stack.shrink(1);
         setState(serverPlayer, after);
         HeartUseFeedback.emitSuccessful(
                 serverPlayer,
-                crystal ? HeartUseFeedback.Kind.CRYSTAL : HeartUseFeedback.Kind.REINFORCED,
                 before,
                 after);
         return InteractionResult.SUCCESS;
     }
 
-    static boolean isCrystalHeart(ItemStack stack) {
+    public static boolean isCrystalHeart(ItemStack stack) {
         Identifier model = stack.get(DataComponents.ITEM_MODEL);
         return stack.is(Items.POISONOUS_POTATO) && (MATCHA_MODEL.equals(model) || LEGACY_MODEL.equals(model));
     }
@@ -130,7 +132,7 @@ public final class MatchaHeartDeathCompat implements ModInitializer {
         }
     }
 
-    static boolean isReinforcedHeart(ItemStack stack) {
+    public static boolean isReinforcedHeart(ItemStack stack) {
         return stack.is(Items.POISONOUS_POTATO) && REINFORCED_MODEL.equals(stack.get(DataComponents.ITEM_MODEL));
     }
 
