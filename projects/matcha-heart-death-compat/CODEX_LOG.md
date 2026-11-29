@@ -89,3 +89,13 @@
 - Artifact: C12 `matcha-heart-death-compat-0.2.0-canary12.jar`, 60,857 bytes, SHA-256 `3ea8384b403a4048ce72c6de711ad2afc3ffa361534e7fd7f176da3ce66f862e`, built_at `2026-11-24T00:36:31.191844Z`, artifact source `e3a13df63e041949a8341a025ac4d937ebacdf83`.
 - Result: ACTIVE, STATIC_PASS.
 - Next state: Follow TESTING.md and record owner-directed runtime observations against this release.
+
+## 2026-11-29T06:20:06Z — Reinforced-only health progression, Canary 13
+- Revision: 10
+- Source checkpoint: `034b14a2fbeb7652792b8d63f2c8a4c00becc377`
+- Changes: Reinforced Crystal Hearts now add one permanent heart from five through twenty-nine and reject at thirty; ordinary Crystal Hearts remain current/legacy semantic crafting and trading resources with no health use or success feedback. Added one narrow synchronized shapeless dismantling recipe returning fourteen genuine Divine Fragments, with component-bearing JEI displays and display-only tooltips. Preserved persistence, one-heart death loss/five-heart floor, all existing heart/Resonant recipes, nine-Echo-Shard gate, loot/scarcity, Sculk, advancements and trades. Confirmed Matcha's nine-fragment/favour equivalence against 1.12.5 and the effective five-fragment/one-favour Workbench heart recipe.
+- Build/static: Java 25 / Gradle 9.5.1 offline test/build passed 56/56 project tests; 76 repository Python tests passed with one platform-dependent skip after isolating malformed inherited Git config in the test process. Tested health/item-count matrices, attachment codec/death behavior, both models and negative recipe identities, repeated crafting simulation, exact upstream fragment components, recipe packet round trip, real JEI crafting extension, reload coexistence and five Ofuda predicates. Repository validation (68 manifests), the single-transition check and exact local artifact retention passed. Static crafting/packet fixtures are not live shift-click or multiplayer runtime evidence.
+- Runtime: RUNTIME_UNTESTED. No Minecraft testing profile was accessed or manipulated; no server-state or acceptance change.
+- Artifact: C13 `matcha-heart-death-compat-0.2.1-canary13.jar`, version `0.2.1-canary13`, 66,160 bytes, SHA-256 `afeb150377569d2f56fcc39cf624f3fb3d6aff6531241c0f74b2ff57a07427fb`, built_at `2026-11-29T06:17:40.298294Z`, source `034b14a2fbeb7652792b8d63f2c8a4c00becc377`. Accepted C11 and rollback C8 retain their exact identities.
+- Result: ACTIVE, STATIC_PASS; current C13 differs from accepted C11.
+- Next state: Follow TESTING.md and bind only independently supplied owner runtime observations to exact C13.

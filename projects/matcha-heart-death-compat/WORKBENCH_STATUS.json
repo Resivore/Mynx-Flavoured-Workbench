@@ -20,16 +20,17 @@
   "definition": {
     "lifecycle": "ACTIVE",
     "goals": [
-      "Preserve Matcha Crystal Heart progression as explicit semantic main-hand use instead of automatic inventory-entry consumption.",
-      "Preserve project-owned persistent maximum-health state and one-heart-per-death debt from Matcha's 30-heart cap down to the five-heart floor, with Reinforced repair only below the normal ten-heart baseline.",
+      "Make Reinforced Crystal Hearts the exclusive permanent-health progression item, consumed deliberately from the main hand for one heart from five through twenty-nine hearts.",
+      "Preserve project-owned persistent maximum health, the ten-heart starting baseline, the five-heart floor, the thirty-heart cap, and loss of one permanent heart on death.",
       "Own the narrow Heart, death, recipe, loot, Echo Shard discovery, and Resonant Favour crafting boundary consolidated in Canary 10 without forking Matcha or changing unrelated Matcha behavior."
     ],
     "scope": [
-      "Recognize a Matcha Crystal Heart only as minecraft:poisonous_potato with a current matcha:heart_container or saved minecraft:heart_container model; ordinary poisonous potatoes fail closed, inventory movement never applies a Heart, and use remains main-hand right-click only.",
-      "Persist sanitized even maximum-health values from 10 through 60 health points; preserve a valid adopted value, fall back to 20 for malformed, odd, or out-of-range state, add two points for a Crystal Heart only from 20 through 58, subtract two points on every death to a floor of 10, and add two points for a Reinforced Heart only below 20 with a cap of 20.",
+      "Recognize Crystal Hearts only as minecraft:poisonous_potato with current matcha:heart_container or legacy minecraft:heart_container item-model components; preserve their crafting, loot and trade identity while preventing use, inventory-entry and lethal-protection consumption or permanent-health gains.",
+      "Persist sanitized even maximum-health values from 10 through 60 health points; preserve valid adopted and attached values, fall back to 20 for malformed, odd or out-of-range state, subtract two on death down to 10, and consume exactly one main-hand Reinforced Crystal Heart to add two from 10 through 58. Reject at 60 without consumption or success feedback.",
       "Provide the ordinary component item matcha_heart_death_compat:resonant_favour with the supplied exact sprite; craft it as four Echo Shards around Divine Favour, use it in the e e/ere/ e  Reinforced Heart recipe, and use Divine Fragment plus Divine Favour in the f f/fdf/ f  Crystal Heart recipe.",
       "Owns the permanent-health writer, advancement floors and selected payouts, Wither and lethal-heart paths. Heart sources, recipe identities, saved models and Luck-dependent loot odds are exercised against the official distribution.",
-      "Preserve Ancient City loot as the sole remaining Echo Shard source with the accepted effective acquisition odds, Silk-Touch-only Sculk Sensor, Calibrated Sculk Sensor, and Sculk Shrieker item drops, and the existing Music Disc 5 and Swift Sneak/Soul Speed sinks."
+      "Preserve Ancient City loot as the sole remaining Echo Shard source with the accepted effective acquisition odds, Silk-Touch-only Sculk Sensor, Calibrated Sculk Sensor, and Sculk Shrieker item drops, and the existing Music Disc 5 and Swift Sneak/Soul Speed sinks.",
+      "Dismantle one current or legacy semantic Crystal Heart shapelessly into exactly fourteen genuine Divine Fragments using a narrow synchronized custom crafting recipe and component-bearing JEI displays; preserve the five-fragment-plus-one-favour Crystal Heart recipe and the nine-Echo-Shard-plus-one-favour Reinforced Heart cost."
     ],
     "boundaries": {
       "owned_paths": [
@@ -37,9 +38,9 @@
       ],
       "exclusions": [
         "Forking or modifying Matcha itself, copying Matcha's Crystal Heart art, or taking ownership of unrelated Matcha datapack, resource-pack, worldgen, loot, visual, or gameplay systems.",
-        "Changing keepInventory, adding item-loss punishment, or letting Crystal Hearts repair below-baseline health or Reinforced Hearts grant bonus health.",
+        "Changing keepInventory, adding item-loss punishment, allowing ordinary Crystal Hearts to alter permanent health, or introducing any survival health-acquisition path that bypasses Reinforced Crystal Heart material requirements.",
         "Broad recipe, advancement, loot, or function interception beyond the exact frozen identifiers.",
-        "Co-installing the retired matcha_echo_shard_scarcity mod, failed Canary 7, or another Heart artifact with current Canary 11 or accepted Canary 10.",
+        "Co-installing the retired matcha_echo_shard_scarcity mod, failed Canary 7, or another Heart artifact alongside the current release.",
         "The separate Reach Crafting and Effortless Crafting grid-delay issue.",
         "Dedicated-server or exhaustive runtime claims not present in the recorded evidence.",
         "Redeploying, promoting, or reclassifying failed Canary 7, or treating Canary 10's explicitly authorized static-only baseline promotion as Minecraft runtime evidence."
@@ -74,7 +75,7 @@
         "type": "MOD",
         "identifier": "jei",
         "requirement": "30.18.0.144 (optional)",
-        "reason": "The optional client plugin exposes only the exact Reinforced recipe output and does not make JEI a common or server dependency."
+        "reason": "The optional client plugin exposes component-qualified Reinforced Heart and dismantling recipes; JEI remains optional and client-only."
       },
       {
         "type": "DATA_PACK",
@@ -85,18 +86,18 @@
     ]
   },
   "state": {
-    "milestone": "Owns the permanent-health writer, advancement floors and selected payouts, Wither and lethal-heart paths. Heart sources, recipe identities, saved models and Luck-dependent loot odds are exercised against the official distribution. Coordinated static checks passed. Minecraft runtime verification is pending.",
+    "milestone": "Canary 13 makes Reinforced Crystal Hearts the sole permanent-health progression item across five to thirty hearts and adds semantic Crystal Heart dismantling into fourteen Divine Fragments. All 56 project tests pass; Minecraft runtime validation remains pending.",
     "releases": {
       "current": {
-        "version": "0.2.0-canary12",
-        "canary": 12,
+        "version": "0.2.1-canary13",
+        "canary": 13,
         "artifact": {
-          "filename": "matcha-heart-death-compat-0.2.0-canary12.jar",
-          "sha256": "3ea8384b403a4048ce72c6de711ad2afc3ffa361534e7fd7f176da3ce66f862e"
+          "filename": "matcha-heart-death-compat-0.2.1-canary13.jar",
+          "sha256": "afeb150377569d2f56fcc39cf624f3fb3d6aff6531241c0f74b2ff57a07427fb"
         },
-        "built_at": "2026-11-24T00:36:31.191844Z",
-        "source_commit": "e3a13df63e041949a8341a025ac4d937ebacdf83",
-        "summary": "Preserves Workbench death debt, deliberate heart use and Echo Shard scarcity under Matcha 1.12.5.",
+        "built_at": "2026-11-29T06:17:40.298294Z",
+        "source_commit": "034b14a2fbeb7652792b8d63f2c8a4c00becc377",
+        "summary": "Reinforced Hearts exclusively grant permanent health up to thirty hearts; Crystal Hearts dismantle into fourteen Divine Fragments.",
         "runtime_dependency_policy": {
           "contract": "CAPABILITY_OR_PROVIDER",
           "exceptions": []
@@ -132,10 +133,10 @@
     "blocker": null
   },
   "synchronization": {
-    "revision": 9,
-    "activity_at": "2026-11-24T16:34:20Z",
-    "updated_at": "2026-11-24T16:34:20Z",
-    "last_codex_at": "2026-11-24T16:34:20Z",
-    "source_commit": "1ce48a4c2b288c0a18d71e625531e56b618b7ae7"
+    "revision": 10,
+    "activity_at": "2026-11-29T06:20:06Z",
+    "updated_at": "2026-11-29T06:20:06Z",
+    "last_codex_at": "2026-11-29T06:20:06Z",
+    "source_commit": "034b14a2fbeb7652792b8d63f2c8a4c00becc377"
   }
 }
