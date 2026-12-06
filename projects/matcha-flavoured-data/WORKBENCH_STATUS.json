@@ -22,17 +22,17 @@
       "Register the pack as ALWAYS_ENABLED without globally reordering other packs, preserving the existing Matcha Vanilla Village Restoration module's explicit higher-priority village restoration.",
       "Verify member-by-member identity and reject a second selected generation at load and reload.",
       "The built-in pack registers as required. The packaged members match the publisher ZIP byte for byte. A second provider or a selected pack with legacy generation hooks fails closed.",
-      "Retains 6,050 byte-identical publisher members and overlays 14 advancement definitions with verified recipe and reward targets."
+      "Preserve all 6,050 publisher data members and three root files byte-for-byte. Extend the required advancement repair pack with the 30 approved 1.12.6–1.12.10 gameplay backports documented in TESTING.md. Validate skull-pattern summons on their exact boss before vanilla publishes summon progress."
     ],
     "boundaries": {
       "owned_paths": [
         "projects/matcha-flavoured-data"
       ],
       "exclusions": [
-        "Any Matcha data rewrite, namespace rename, recipe/effect/loot/advancement/worldgen rebalance, Java recreation, or alteration of the immutable originals archive.",
+        "Edits to the embedded publisher archive, namespace migrations, and gameplay or structure changes outside the owner-approved selective backports.",
         "Matcha client assets, textures, models, sounds, UI, and any replacement for the existing Matcha client resource pack.",
         "Automatic editing of worlds or automatic removal/disablement of legacy world datapacks.",
-        "Changes to Matcha Frost Protection, Matcha Death Rebalance, Matcha JEI Integration, Matcha Vanilla Village Restoration, Matcha Noxious Redstone, Ribbits, either runtime profile, or test-slot state."
+        "Other owners retain authority for Heart/Death progression, JEI discovery, merchant offers, celestial time and restored villages. Gameplay profiles and server deployment state are outside project scope."
       ]
     },
     "dependencies": [
@@ -69,18 +69,18 @@
     ]
   },
   "state": {
-    "milestone": "Retains 6,050 byte-identical publisher members and overlays 14 advancement definitions with verified recipe and reward targets. Coordinated static checks passed. Minecraft runtime verification is pending.",
+    "milestone": "Adds 30 selected gameplay backports to the required Matcha 1.12.5 overlay on Fabric 26.2. Packaged verification passed. Owner-directed gameplay verification is pending.",
     "releases": {
       "current": {
-        "version": "0.2.1-canary3",
-        "canary": 3,
+        "version": "0.3.0-canary4",
+        "canary": 4,
         "artifact": {
-          "filename": "matcha-flavoured-data-0.2.1-canary3.jar",
-          "sha256": "a659433747497cb7ddb44267d489edd22949aadae92a9bea701d99785d83fa65"
+          "filename": "matcha-flavoured-data-0.3.0-canary4.jar",
+          "sha256": "91f13b3f0a2d965b12ee7136d05c7800842398701ed7605784cc6fea528256b2"
         },
-        "built_at": "2026-11-24T16:26:41.629621Z",
-        "source_commit": "1ce48a4c2b288c0a18d71e625531e56b618b7ae7",
-        "summary": "Loads the official 1.12.5 data once and repairs unresolved advancement references in a separate required pack.",
+        "built_at": "2026-12-06T18:14:08.148532Z",
+        "source_commit": "38c6490f2599e8d66f661f61d2c424a07270e29a",
+        "summary": "Adds 30 selected gameplay backports to the required Matcha 1.12.5 overlay on Fabric 26.2.",
         "runtime_dependency_policy": {
           "contract": "CAPABILITY_OR_PROVIDER",
           "exceptions": []
@@ -101,9 +101,23 @@
         },
         "summary": "Makes the Matcha Flavoured 1.12 server-data pack available during world preparation and reloads."
       },
-      "rollback": null,
+      "rollback": {
+        "version": "0.2.1-canary3",
+        "canary": 3,
+        "artifact": {
+          "filename": "matcha-flavoured-data-0.2.1-canary3.jar",
+          "sha256": "a659433747497cb7ddb44267d489edd22949aadae92a9bea701d99785d83fa65"
+        },
+        "built_at": "2026-11-24T16:26:41.629621Z",
+        "source_commit": "1ce48a4c2b288c0a18d71e625531e56b618b7ae7",
+        "summary": "Loads the official 1.12.5 data once and repairs unresolved advancement references in a separate required pack.",
+        "runtime_dependency_policy": {
+          "contract": "CAPABILITY_OR_PROVIDER",
+          "exceptions": []
+        }
+      },
       "accepted_current": "CURRENT_DIFFERS_FROM_ACCEPTED",
-      "accepted_rollback": "NO_ROLLBACK"
+      "accepted_rollback": "ROLLBACK_DIFFERS_FROM_ACCEPTED"
     },
     "validation": {
       "build": "STATIC_PASS",
@@ -112,10 +126,10 @@
     "blocker": null
   },
   "synchronization": {
-    "revision": 4,
-    "activity_at": "2026-11-24T16:34:20Z",
-    "updated_at": "2026-11-24T16:34:20Z",
-    "last_codex_at": "2026-11-24T16:34:20Z",
-    "source_commit": "1ce48a4c2b288c0a18d71e625531e56b618b7ae7"
+    "revision": 5,
+    "activity_at": "2026-12-06T18:16:37Z",
+    "updated_at": "2026-12-06T18:16:37Z",
+    "last_codex_at": "2026-12-06T18:16:37Z",
+    "source_commit": "38c6490f2599e8d66f661f61d2c424a07270e29a"
   }
 }

@@ -39,3 +39,14 @@
 - Artifact: C3 `matcha-flavoured-data-0.2.1-canary3.jar`, 3,727,730 bytes, SHA-256 `a659433747497cb7ddb44267d489edd22949aadae92a9bea701d99785d83fa65`, built_at `2026-11-24T16:26:41.629621Z`, artifact source `1ce48a4c2b288c0a18d71e625531e56b618b7ae7`.
 - Result: ACTIVE, STATIC_PASS.
 - Next state: Follow TESTING.md and record owner-directed runtime observations against this release.
+
+## 2026-12-06T18:16:37Z — Selective Matcha backports, Canary 4
+
+- Revision: 5
+- Source checkpoint: `38c6490f2599e8d66f661f61d2c424a07270e29a`
+- Changes: Adds 30 selected gameplay backports to the required Matcha 1.12.5 overlay on Fabric 26.2.
+- Build/static: All 6,053 publisher members matched. Three JUnit tests, seven required Fabric GameTests, the packaged downstream comparison and the exact ten-string Abbey diff passed. The 21 existing JEI tests also passed.
+- Runtime: RUNTIME_UNTESTED. Owner-directed gameplay verification is pending.
+- Artifact: C4 `matcha-flavoured-data-0.3.0-canary4.jar`, 3,883,439 bytes, SHA-256 `91f13b3f0a2d965b12ee7136d05c7800842398701ed7605784cc6fea528256b2`, built_at `2026-12-06T18:14:08.148532Z`.
+- Result: ACTIVE / STATIC_PASS. Primary-checkout retention verified the exact filename and SHA-256. The previous current release is the rollback.
+- Next state: Follow TESTING.md and bind observations to this exact release.

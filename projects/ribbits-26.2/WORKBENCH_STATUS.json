@@ -42,7 +42,8 @@
       "Maintain ribbits:small_brown_toadstool as a distinct small-plant counterpart to ribbits:toadstool with the same placement, shape, ordinary drop and pick-block, default stacking, Creative exposure, and 0.65 compost behavior; exact volumetric Matcha-donor models; an exact vanilla 0.4 huge-growth attempt followed by same-color patch fallback; crossed vanilla huge-mushroom shapes using existing Ribbits cap and stem identities; and deterministic future-only Ribbit-village red/brown variation without ordinary biome generation or retrofit.",
       "Rebinds fingerprinted stack and compass lookups, Opal and heart matching. The historical Estus Flask stack identifies the retired saved offer. The private assembler verifies the exact public resource against the packaged JAR.",
       "Preserves sixteen prior Chef entries, appends the approved 28 recipe stacks, and migrates four saved Sorcerer ranks into three while preserving XP, gates, surviving offers and restock state.",
-      "All five daily merchant reads now resolve the active celestial period. Persisted clock/period identity conservatively rebases saved daily labels once without clearing stock, menus, offers, uses, cooldowns, XP or gates. Elapsed restock spacing and Wandering scheduling remain unchanged."
+      "All five daily merchant reads now resolve the active celestial period. Persisted clock/period identity conservatively rebases saved daily labels once without clearing stock, menus, offers, uses, cooldowns, XP or gates. Elapsed restock spacing and Wandering scheduling remain unchanged.",
+      "Accept the exact reviewed no-bowl ice cream recipe alongside the 1.12.5 original when validating and resolving a newly generated Chef offer."
     ],
     "boundaries": {
       "owned_paths": [
@@ -196,18 +197,18 @@
     ]
   },
   "state": {
-    "milestone": "Aligns daily merchant stock and Chef menus with the celestial day while preserving saved offers and progression. Static verification passed; owner-directed Minecraft runtime checks remain pending.",
+    "milestone": "Chefs sell the active Matcha ice cream with its verified component patch, including the bowl-free Data C4 recipe. Packaged verification passed. Owner-directed gameplay verification is pending.",
     "releases": {
       "current": {
-        "version": "4.1.6+26.2-celestial-canary29",
-        "canary": 29,
+        "version": "4.1.6+26.2-matcha-backports-canary30",
+        "canary": 30,
         "artifact": {
-          "filename": "ribbits-private-reconstruction-4.1.6+26.2-celestial-canary29.jar",
-          "sha256": "9290ae7620f87f3541fdc1c4ffb6135448f7c0879948132bcbd21235813ff75f"
+          "filename": "ribbits-private-reconstruction-4.1.6+26.2-matcha-backports-canary30.jar",
+          "sha256": "8a62733e82c4e5453cd5072c83ae0d4c888deb3358d877241ea79b27bfe3814d"
         },
-        "built_at": "2026-11-28T21:44:23.868197Z",
-        "source_commit": "9f3b25e4a46e44f1ba73c8b38a538efea4928826",
-        "summary": "Aligns daily merchant stock and Chef menus with the celestial day while preserving saved offers and progression.",
+        "built_at": "2026-12-06T18:02:13.839120Z",
+        "source_commit": "38c6490f2599e8d66f661f61d2c424a07270e29a",
+        "summary": "Chefs sell the active Matcha ice cream with its verified component patch, including the bowl-free Data C4 recipe.",
         "runtime_dependency_policy": {
           "contract": "CAPABILITY_OR_PROVIDER",
           "exceptions": []
@@ -229,15 +230,15 @@
         "summary": "Maintains the private Mynx downstream Ribbits build with documented intentional deviations."
       },
       "rollback": {
-        "version": "4.1.6+26.2-matcha125-menu-canary28",
-        "canary": 28,
+        "version": "4.1.6+26.2-celestial-canary29",
+        "canary": 29,
         "artifact": {
-          "filename": "ribbits-private-reconstruction-4.1.6+26.2-matcha125-menu-canary28.jar",
-          "sha256": "9e462df87c704542fa0f85d97d16857823c59b4192f2b03a4c333f3af3b91236"
+          "filename": "ribbits-private-reconstruction-4.1.6+26.2-celestial-canary29.jar",
+          "sha256": "9290ae7620f87f3541fdc1c4ffb6135448f7c0879948132bcbd21235813ff75f"
         },
-        "built_at": "2026-11-24T16:10:46.089075Z",
-        "source_commit": "1ce48a4c2b288c0a18d71e625531e56b618b7ae7",
-        "summary": "Expands the Chef catalog to 44 foods and retires the Sorcerer’s Estus Flask offer and Flask Sage rank.",
+        "built_at": "2026-11-28T21:44:23.868197Z",
+        "source_commit": "9f3b25e4a46e44f1ba73c8b38a538efea4928826",
+        "summary": "Aligns daily merchant stock and Chef menus with the celestial day while preserving saved offers and progression.",
         "runtime_dependency_policy": {
           "contract": "CAPABILITY_OR_PROVIDER",
           "exceptions": []
@@ -253,10 +254,10 @@
     "blocker": null
   },
   "synchronization": {
-    "revision": 38,
-    "activity_at": "2026-11-28T21:44:23.868197Z",
-    "updated_at": "2026-11-28T21:44:23.868197Z",
-    "last_codex_at": "2026-11-28T21:44:23.868197Z",
-    "source_commit": "9f3b25e4a46e44f1ba73c8b38a538efea4928826"
+    "revision": 39,
+    "activity_at": "2026-12-06T18:16:37Z",
+    "updated_at": "2026-12-06T18:16:37Z",
+    "last_codex_at": "2026-12-06T18:16:37Z",
+    "source_commit": "38c6490f2599e8d66f661f61d2c424a07270e29a"
   }
 }

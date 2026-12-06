@@ -387,3 +387,14 @@
 - Artifact: C29 `ribbits-private-reconstruction-4.1.6+26.2-celestial-canary29.jar`, 3,390,708 bytes, SHA-256 `9290ae7620f87f3541fdc1c4ffb6135448f7c0879948132bcbd21235813ff75f`, finalized built_at `2026-11-28T21:44:23.868197Z`, source `9f3b25e4a46e44f1ba73c8b38a538efea4928826`.
 - Result: ACTIVE / STATIC_PASS; canonical local artifact retention passed with exact filename and SHA-256 in the primary checkout.
 - Next state: Follow TESTING.md for owner-directed runtime evidence against this exact release.
+
+## 2026-12-06T18:16:37Z — Selective Matcha backports, Canary 30
+
+- Revision: 39
+- Source checkpoint: `38c6490f2599e8d66f661f61d2c424a07270e29a`
+- Changes: Chefs sell the active Matcha ice cream with its verified component patch, including the bowl-free Data C4 recipe.
+- Build/static: All 180 Java tests passed. The private assembler suite, production Mixin check and final tree/JAR validation passed with 363 private resources and 266 strict JSON files.
+- Runtime: RUNTIME_UNTESTED. Owner-directed gameplay verification is pending.
+- Artifact: C30 `ribbits-private-reconstruction-4.1.6+26.2-matcha-backports-canary30.jar`, 3,390,888 bytes, SHA-256 `8a62733e82c4e5453cd5072c83ae0d4c888deb3358d877241ea79b27bfe3814d`, built_at `2026-12-06T18:02:13.839120Z`.
+- Result: ACTIVE / STATIC_PASS. Primary-checkout retention verified the exact filename and SHA-256. The previous current release is the rollback.
+- Next state: Follow TESTING.md and bind observations to this exact release.

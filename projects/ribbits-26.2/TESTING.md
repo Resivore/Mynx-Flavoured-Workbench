@@ -1,8 +1,16 @@
-# Testing Ribbits C29 celestial timing
+# Testing Mynx Ribbits C30
+
+Use `ribbits-private-reconstruction-4.1.6+26.2-matcha-backports-canary30.jar`, SHA-256 `8a62733e82c4e5453cd5072c83ae0d4c888deb3358d877241ea79b27bfe3814d`, with the Data C4 artifact in the [selective backport matrix](../matcha-flavoured-data/TESTING.md). The complete private JAR passed the assembler, tree, archive and production Mixin checks. All 180 Java tests passed, including both verified Matcha stack fingerprints. Owner-directed runtime verification is pending.
+
+1. Start and reload twice. Check that the Chef catalog validates. Find a fresh Chef offering ice cream, buy it and compare the complete stack components to crafted and looted ice cream. Check the usual price, quantity and stock.
+2. Consume one of each. All three should heal and cleanse as before and return no bowl. Reopen a previously used Chef, reconnect and restock. Compare saved offers, uses, XP, menus and the next normal daily rotation.
+3. With the unmodified 1.12.5 recipe provider in a separate disposable world, catalog validation should still accept its original ice cream fingerprint. A third recipe with a changed count or unrelated component must still fail validation.
+
+## Celestial timing and merchant regression checks
 
 Use the current artifact filename/hash in WORKBENCH_STATUS.json. Install the complete private reconstruction on both client and server. No save-edit command is required. Static tests do not establish Minecraft runtime results; use an owner-directed disposable world and never manipulate protected/testing profiles.
 
-1. Before upgrading a copied world, record saved Chef daily specials, Master specialty, serialized offers/uses, prices, XP, gates, Sorcerer rank and restocks-used count. On first C29 load, require every value unchanged except the rebased daily identity fields. No menu rotation or stock reset should occur merely from migration.
+1. Before upgrading a copied world, record saved Chef daily specials, Master specialty, serialized offers/uses, prices, XP, gates, Sorcerer rank and restocks-used count. On first load of a pre-C29 save, require every value unchanged except the rebased daily identity fields. No menu rotation or stock reset should occur merely from migration.
 2. Under Matcha's active 72000-tick day, cross raw 24000 and 48000 and require unchanged menu/daily stock identity. At 72000 require exactly one new menu/day reset. Repeat across several days, with a Chef menu open across rollover; it must defer the new menu until that trade session closes.
 3. Check two-restocks-per-day policy and existing elapsed-game-time cooldown spacing. Exhaust stock before migration and before a celestial boundary. Check ordinary Wandering provider ranges while preserving never-restock offers and exact saved provider snapshots. Do not convert its arrival/lease/expiry timers into celestial time.
 4. Repeat across sleep, reconnect, entity unload/reload and server restart. A persisted identity must prevent a second migration. Advance time while the entity is unloaded; on return, handle one current daily transition without replaying missed restocks. Move time backward and confirm the existing no-duplicate policy.
