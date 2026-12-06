@@ -1,0 +1,10 @@
+{
+  "criteria": {
+    "first_tick": {
+      "trigger": "minecraft:tick"
+    }
+  },
+  "rewards": {
+    "function": "matcha_flavoured_data:backports/reconcile_discovery"
+  }
+}

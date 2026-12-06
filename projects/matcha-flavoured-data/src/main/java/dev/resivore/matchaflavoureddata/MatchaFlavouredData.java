@@ -34,7 +34,7 @@ public final class MatchaFlavouredData implements ModInitializer {
             throw new IllegalStateException("Failed to register required Matcha data pack " + BUILTIN_PACK_ID);
         }
         if (!ResourceLoader.registerBuiltinPack(ADVANCEMENT_REPAIRS, container,
-                Component.literal("Matcha 1.12.5 advancement repairs"), PackActivationType.ALWAYS_ENABLED)) {
+                Component.literal("Matcha 1.12.5 repairs and selective backports"), PackActivationType.ALWAYS_ENABLED)) {
             throw new IllegalStateException("Failed to register advancement repairs");
         }
         LOGGER.info("Registered {} as ALWAYS_ENABLED for create-world and server-data reloads.", BUILTIN_PACK_ID);

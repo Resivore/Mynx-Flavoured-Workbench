@@ -242,6 +242,14 @@ class MatchaStackCatalogFingerprintTest {
                         + stack.recipeId().getPath() + ".json";
                 JsonElement result = readZipJson(zip, entryName).getAsJsonObject().get("result");
                 assertNotNull(result, entryName + " result");
+                if (stack == FixedStack.ICE_CREAM) {
+                    var revised = result.deepCopy().getAsJsonObject();
+                    revised.getAsJsonObject("components").remove("minecraft:use_remainder");
+                    MatchaStackCatalog.validateRecipeResult(stack, revised);
+                    revised.addProperty("count", 2);
+                    assertThrows(IllegalStateException.class,
+                            () -> MatchaStackCatalog.validateRecipeResult(stack, revised));
+                }
                 assertEquals(stack.resultContractSha256(),
                         MatchaStackCatalog.canonicalContractSha256(result), entryName);
             }

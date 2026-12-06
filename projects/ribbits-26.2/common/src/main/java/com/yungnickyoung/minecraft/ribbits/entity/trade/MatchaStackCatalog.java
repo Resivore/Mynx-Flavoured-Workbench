@@ -307,8 +307,14 @@ public final class MatchaStackCatalog {
         if (!root.isJsonObject() || !root.getAsJsonObject().has("result")) {
             throw new IllegalStateException("Required Matcha recipe resource has no result: " + resourceId);
         }
-        validateFingerprint("Matcha recipe result " + fixedStack.recipeId(),
-                root.getAsJsonObject().get("result"), fixedStack.resultContractSha256());
+        validateRecipeResult(fixedStack, root.getAsJsonObject().get("result"));
+    }
+
+    static void validateRecipeResult(FixedStack stack, JsonElement result) {
+        // Both reviewed providers use the same recipe ID. Always sell its active output.
+        if (stack == FixedStack.ICE_CREAM && canonicalContractSha256(result).equals(
+                "424fac75802038be8bfd20eaf742535dcb76db6485c753852103cf7b09cd3936")) return;
+        validateFingerprint("Matcha recipe result " + stack.recipeId(), result, stack.resultContractSha256());
     }
 
     private static void validateOpalContract(ServerLevel level) {

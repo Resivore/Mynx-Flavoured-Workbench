@@ -3,7 +3,8 @@
   "package": "dev.resivore.matchaflavoureddata.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
-    "MatchaGenerationGuard"
+    "MatchaGenerationGuard",
+    "WitherSummonMixin"
   ],
   "injectors": {
     "defaultRequire": 1

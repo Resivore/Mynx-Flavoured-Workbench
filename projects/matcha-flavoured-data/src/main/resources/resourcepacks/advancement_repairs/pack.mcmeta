@@ -8,6 +8,14 @@
       107,
       1
     ],
-    "description": "Matcha 1.12.5 advancement reference repairs"
+    "description": "Matcha 1.12.5 advancement repairs and selective gameplay backports"
+  },
+  "filter": {
+    "block": [
+      {
+        "namespace": "matcha",
+        "path": "recipe/crafting/ramen\\.json"
+      }
+    ]
   }
 }

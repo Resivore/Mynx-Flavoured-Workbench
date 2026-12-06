@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "group": "cobbled_deepslate",
+  "key": {
+    "#": "minecraft:flint",
+    "X": "minecraft:clay_ball",
+    "D": "minecraft:cobbled_deepslate"
+  },
+  "pattern": [
+    "#X#",
+    "XDX",
+    "#X#"
+  ],
+  "result": {
+    "id": "minecraft:cobbled_deepslate",
+    "count": 4
+  },
+  "show_notification": true
+}

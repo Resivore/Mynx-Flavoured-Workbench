@@ -32,8 +32,42 @@ dependencies {
 }
 
 def matchaArchive = file('upstream/MF_1_12_5_26_2.zip')
+fabricApi {
+    configureTests {
+        createSourceSet = true
+        modId = 'matcha_backport_tests'
+        enableGameTests = true
+        enableClientGameTests = false
+        eula = true
+    }
+}
+def repairPack = 'resourcepacks/advancement_repairs'
+def legacyUpdate = 'data/matcha/function/update_old_items/update_held_item.mcfunction'
+def foodRecipes = ['ice_cream', 'pickled_potatoes'].collectEntries { food ->
+    [(food): file("src/main/resources/${repairPack}/data/matcha/recipe/food/crafting/${food}.json")]
+}
 
 processResources {
+    // The optional /trigger update_item has its own serialized outputs. Derive only its
+    // two matching assignments from the recipes, retaining the publisher's count handling.
+    inputs.files(foodRecipes.values())
+    from(zipTree(matchaArchive)) {
+        include legacyUpdate
+        into repairPack
+        filteringCharset = 'UTF-8'
+        filter { String line ->
+            for (def food : foodRecipes.keySet()) {
+                def prefix = "execute if data storage matcha:update_item {translate:\"item.kleispack.${food}\"} run data modify storage matcha:update_item item set value "
+                if (line.startsWith(prefix)) {
+                    def recipe = new groovy.json.JsonSlurper().parse(foodRecipes[food])
+                    // SNBT accepts JSON strings, but has no JSON-style Unicode escape.
+                    def writer = new groovy.json.JsonGenerator.Options().disableUnicodeEscaping().build()
+                    return prefix + writer.toJson(recipe.result)
+                }
+            }
+            return line
+        }
+    }
     from(zipTree(matchaArchive)) {
         into 'resourcepacks/matcha_flavoured_1_12_5'
     }

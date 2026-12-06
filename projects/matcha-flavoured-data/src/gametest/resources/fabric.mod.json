@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "matcha_backport_tests",
+  "version": "1",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": ["dev.resivore.matchaflavoureddata.BackportGameTests"]
+  },
+  "depends": {"matcha_flavoured_data": "*", "fabric-gametest-api-v1": "*"}
+}
