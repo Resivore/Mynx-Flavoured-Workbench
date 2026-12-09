@@ -17,7 +17,7 @@ import webbrowser
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterable, Mapping
+from typing import Any, Callable, Iterable, Mapping
 from urllib.parse import quote
 from uuid import UUID
 
@@ -281,6 +281,7 @@ def _artifact_details(
     project_directory: Path,
     current_release: Mapping[str, Any] | None,
     record_kind: str,
+    fingerprint_file: Callable[[Path], tuple[str, int] | None] = _sha256_and_mtime,
 ) -> tuple[str | None, int | None, str | None, str]:
     artifact_label = "JAR" if record_kind == "project" else "ZIP"
     if current_release is None:
@@ -302,7 +303,7 @@ def _artifact_details(
         if canonical_timestamp is not None:
             return version, *canonical_timestamp, f"Canonical build timestamp; the exact current {artifact_label} is not retained locally."
         return version, None, None, f"The exact current {artifact_label} is not retained locally."
-    fingerprint = _sha256_and_mtime(artifact_path)
+    fingerprint = fingerprint_file(artifact_path)
     if fingerprint is None:
         if canonical_timestamp is not None:
             return version, *canonical_timestamp, f"Canonical build timestamp; the exact current {artifact_label} is unavailable or changed while being read."
@@ -347,6 +348,7 @@ def sort_projects_default(projects: Iterable[DashboardProject]) -> list[Dashboar
 def build_project_records(
     statuses: Mapping[str, tuple[Path, dict[str, Any]]],
     server_state: Mapping[str, Mapping[str, Any]],
+    *, fingerprint_file: Callable[[Path], tuple[str, int] | None] = _sha256_and_mtime,
 ) -> list[DashboardProject]:
     projects: list[DashboardProject] = []
     for project_uuid, (manifest_path, manifest) in statuses.items():
@@ -357,7 +359,7 @@ def build_project_records(
             raise DashboardError(f"{manifest_path}: unsupported dashboard lifecycle {lifecycle!r}")
         releases = manifest["state"]["releases"]
         current = releases["current"]
-        version, mtime_ns, mtime_iso, jar_note = _artifact_details(manifest_path.parent, current, record_kind)
+        version, mtime_ns, mtime_iso, jar_note = _artifact_details(manifest_path.parent, current, record_kind, fingerprint_file)
         current_identity = canonical_release_identity(current)
         deployed_release = server_state.get(project_uuid) if record_kind == "project" else None
         if deployed_release is not None:
@@ -547,6 +549,7 @@ def render_dashboard(
     *,
     source_commit: str | None = None,
     source_label: str | None = None,
+    local_components: Mapping[str, str] | None = None,
 ) -> str:
     ordered = sort_projects_default(projects)
     project_records = [project for project in ordered if project.record_kind == "project"]
@@ -574,8 +577,11 @@ def render_dashboard(
     except OSError as exc:
         raise DashboardError(f"Bootstrap Icons sprite is unavailable: {BOOTSTRAP_SPRITE}") from exc
     icons = _bootstrap_icon_geometries(sprite)
+    template = HTML_TEMPLATE
+    for slot in ("HEAD", "NAV", "VIEW", "REFRESH", "DETAIL", "SCRIPT"):
+        template = template.replace(f"<!--LOCAL_{slot}-->", (local_components or {}).get(slot, ""))
     return (
-        HTML_TEMPLATE.replace("__DASHBOARD_DATA__", _json_for_html(payload))
+        template.replace("__DASHBOARD_DATA__", _json_for_html(payload))
         .replace("__BOOTSTRAP_ICON_DATA__", _json_for_html(icons))
         .replace("__DASHBOARD_FAVICON_DATA_URL__", DASHBOARD_FAVICON_DATA_URL)
         .replace("__ICON_SEARCH__", _inline_bootstrap_icon(icons["search"], "bi search-icon"))
@@ -1091,6 +1097,7 @@ HTML_TEMPLATE = r'''<!doctype html>
       .group-chevron { transition: transform 120ms ease; }
     }
   </style>
+  <!--LOCAL_HEAD-->
 </head>
 <body>
   <main class="shell">
@@ -1105,6 +1112,8 @@ HTML_TEMPLATE = r'''<!doctype html>
       </div>
     </header>
 
+    <!--LOCAL_NAV-->
+    <!--LOCAL_VIEW-->
     <section class="workspace" aria-label="Mynx dashboard records">
       <div class="controls">
         <div class="control-row">
@@ -1392,6 +1401,7 @@ HTML_TEMPLATE = r'''<!doctype html>
         line.appendChild(element("span", "release-summary-version", `${version} — `));
         line.appendChild(document.createTextNode(project.summary || "Current release details are not recorded yet."));
         cell.appendChild(line);
+        <!--LOCAL_DETAIL-->
         row.appendChild(cell);
         return row;
       }
@@ -1589,6 +1599,7 @@ HTML_TEMPLATE = r'''<!doctype html>
         search.focus();
       });
 
+      <!--LOCAL_REFRESH-->
       recordTabs.forEach(tab => tab.addEventListener("click", () => {
         state.kind = tab.dataset.recordKind;
         configureTable();
@@ -1601,6 +1612,7 @@ HTML_TEMPLATE = r'''<!doctype html>
       render();
     })();
   </script>
+  <!--LOCAL_SCRIPT-->
 </body>
 </html>
 '''

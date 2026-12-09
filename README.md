@@ -18,6 +18,26 @@ The protected Matcha Flavoured 26.1.2 gameplay instance is permanently off-limit
 
 ## Dashboard
 
+### Windows desktop deployment
+
+Double-click **Mynx Workbench** on the Windows desktop. **Deployment** opens with the actual client inventory and the server update estimate. **Dashboard** opens the shared project and resource-pack view.
+
+For a first installation or an explicitly authorized change of gameplay instance, run the following in PowerShell from the primary checkout. Supply the absolute path of that gameplay instance when prompted. The installer needs Git, Python 3.12 or later, and Windows WebView2. Re-run it to install a newer desktop application from main. Ordinary refreshes fetch project records independently of application upgrades.
+
+```powershell
+.\tools\deployment\install.ps1 -Instance (Read-Host "Authorized Modrinth gameplay instance")
+```
+
+- **Update all eligible client artifacts** applies a single verified batch. Close Minecraft and Modrinth App first. Select project rows for a smaller batch. **Manage** controls client and server enrollment and historical pins independently. The initial policy enrolls exact installed client matches and applicable recorded server deployments. Ambiguous files remain available for review.
+- **Reconcile server inventory** accepts a copied mods folder or a ZIP. Review observed identities, select actual record corrections and approve them. Alternatively, explicitly confirm the recorded baseline. An unresolved review keeps package generation provisional.
+- **Prepare server package** writes a local folder with `Upload`, `REMOVE.txt`, `CHANGELOG.txt` and `deployment.json`. The full option includes enrolled Workbench artifacts. For an optional third-party replacement, first import its actual server baseline, then select a locally supplied JAR and confirm its applicability and permission. Keep private packages within their authorized deployment.
+- After manually applying a package, choose **Mark as deployed** and check the exact changes that reached the server. Confirmation rechecks main and publishes only the approved server record through an isolated checkout. **Deployment history** can prepare reverse packages when the prior bytes are available.
+- **Undo last client deployment** verifies the live files and restores the previous batch, including any changed pack selection. World saves are outside the transaction. On restart, the app checks interrupted transactions and restores their previous consistent state. Unexpected manual edits stop recovery for review.
+
+Local settings, inventories, logs, packages and content-addressed backups live in the current user's LocalAppData folder under `Mynx Workbench`. Modrinth's instance database is read through a scoped read-only connection. Its content scanner imports external replacements. A managed disabled file keeps its disabled physical path because the launcher can restore a missing disabled store entry. Static HTML and Pages retain the read-only dashboard.
+
+### Static dashboard
+
 Generate the self-contained local project view with `python tools/workbench_dashboard.py`, or regenerate it and open it in the default browser with `python tools/workbench_dashboard.py --open`. The ignored output is `WORKBENCH_DASHBOARD.html`; it embeds the current canonical data and needs no server or network connection after generation.
 
 Every finalized current release records its public Workbench Canary as an explicit positive integer in `WORKBENCH_STATUS.json`. Dashboard version labels come only from that field and are always rendered as compact `C<number>` values. Internal versions, embedded mod versions, filenames, hashes, project revisions, and development suffixes remain exact provenance data but never determine the displayed Canary. A genuinely new current release advances exactly once; unchanged bytes and lifecycle, acceptance, evidence, or administrative updates retain the existing ordinal.

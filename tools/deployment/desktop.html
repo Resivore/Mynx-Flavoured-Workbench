@@ -1,0 +1,29 @@
+<section id="deploy" aria-label="Deployment">
+  <div class="deploy-head">
+    <div><h2>Deployment</h2><p id="instance">Reading authorized instance…</p></div>
+    <button id="refresh">Refresh</button>
+  </div>
+  <p id="feedback" role="status" aria-live="polite">Reading main and installed files…</p>
+  <div class="summaries">
+    <article><span>Client updates</span><strong id="client-count">—</strong>
+      <button class="primary" id="update">Update eligible client artifacts</button></article>
+    <article><span id="server-label">Server update estimate</span><strong id="server-count">—</strong>
+      <button id="package">Prepare server package</button></article>
+  </div>
+  <div id="baseline-note"></div>
+  <div class="bar">
+    <button id="reconcile">Reconcile server inventory</button><button id="mark">Mark as deployed</button>
+    <button id="undo">Undo last client deployment</button><button id="packages">Open package folder</button>
+    <button id="history">Deployment history</button>
+  </div>
+  <div class="bar filters">
+    <input id="find-project" type="search" placeholder="Find a project" aria-label="Find deployment project">
+    <select id="show" aria-label="Filter deployment projects">
+      <option value="pending">Pending updates</option><option value="enrolled">Enrolled projects</option>
+      <option value="all">All Workbench projects</option><option value="issues">Needs attention</option>
+    </select>
+    <button id="inventory">Installed inventory</button><button id="logs">Open log</button>
+  </div>
+  <div id="deploy-list"></div>
+</section>
+<dialog id="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button id="close-dialog">Close</button></div><div id="dialog-body"></div></dialog>
